@@ -1,6 +1,6 @@
 # Moving to XTR.Identity
 
-RC6 is the first candidate under the XTR.Identity name: NuGet `0.1.0-rc.6` and Python `0.1.0rc6`. This is a prerelease source/API rename, not a compatible upgrade of the earlier Customer.Authentication candidates. No compatibility shim or dependency on the private XTR.Authentication library is included.
+RC6 is the first published prerelease under the XTR.Identity name: NuGet `0.1.0-rc.6` and Python `0.1.0rc6`. This is a prerelease source/API rename, not a compatible upgrade of the earlier Customer.Authentication candidates. No compatibility shim or dependency on the private XTR.Authentication library is included.
 
 ## Package and source names
 
@@ -49,4 +49,4 @@ MCS still supports one combined Authentication/Valuation connection; XTR still s
 
 ## Publisher settings
 
-Update the GitHub repository name in both registry policies to `XTR-Identity-SDK`. Use NuGet package glob `XTR.Identity.*` and PyPI project `xtr-identity`. Keep owner `XTR-Value-Services`, workflow `publish.yml`, and environments `nuget` / `pypi`. Remove obsolete pending publisher entries when no longer needed. See [publishing](publishing.md). Package-name checks do not reserve names or guarantee registry permission to publish.
+Update the GitHub repository name in both registry policies to `XTR-Identity-SDK`. Use NuGet package glob `XTR.Identity.*` and PyPI project `xtr-identity`. Keep owner `XTR-Value-Services`, workflow `publish.yml`, and environments `nuget` / `pypi`. Remove obsolete pending publisher entries when no longer needed. See [publishing](publishing.md). RC6 publication has completed; new maintainers need package ownership or appropriate registry permissions to publish later versions.

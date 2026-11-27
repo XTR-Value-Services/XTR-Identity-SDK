@@ -1,6 +1,6 @@
 # XTR.Identity RC6 validation
 
-Current versions: NuGet **0.1.0-rc.6**, Python **0.1.0rc6**. See [release scope, live evidence, limitations, and installation](release-candidate.md). The release bundle's `VALIDATION.json`, reports, and checksums are authoritative for the exact packaged artifacts.
+Current versions: NuGet **0.1.0-rc.6**, Python **0.1.0rc6**. See [release scope, live evidence, limitations, and installation](release-candidate.md). The [successful publishing run](https://github.com/XTR-Value-Services/XTR-Identity-SDK/actions/runs/45956173004) identifies the public release build and its validation artifacts. Local preparation-bundle reports describe their own artifacts; their hashes are not claimed to identify the registry uploads.
 
 ## Automated coverage
 
@@ -8,7 +8,7 @@ Clean package-only consumers cover .NET desktop, Server, and WASM; installed des
 
 Browser fixtures cover signed identity validation, state/nonce/PKCE, key rotation, expiry, concurrency, lost refresh responses, destination restrictions, reload, duplicate tabs, and common disconnect across resources. Installed browser samples check packaged pages/assets, anonymous errors, reload, and one authorization start with one resource for XTR or two for MCS. Production requests are blocked or mocked in these automated browser checks. The packaged browser bundle is checked against the bytes used by the security fixtures.
 
-RC6 runs 13 browser unit tests, 12 security scenario groups per provider, 7 combined-resource groups, 4 installed Server groups, 4 installed WASM groups, and 2 compiled provider-selection groups. These are controlled automated checks, not a new production sign-in. NuGet/PyPI name lookups returned HTTP 404 before preparation; publication ownership and namespace restrictions are still registry decisions.
+RC6 runs 13 browser unit tests, 12 security scenario groups per provider, 7 combined-resource groups, 4 installed Server groups, 4 installed WASM groups, and 2 compiled provider-selection groups. These are controlled automated checks, not a new production sign-in. Publication subsequently succeeded for all four NuGet packages and both Python distributions. Registry metadata confirmed RC6 availability; this is distinct from a new public-feed clean-consumer installation or live provider acceptance.
 
 ## Repeat source checks
 

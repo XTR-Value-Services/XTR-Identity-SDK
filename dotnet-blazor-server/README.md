@@ -1,8 +1,14 @@
 # Blazor Server
 
-**Combined-consent local candidate:** 0.1.0-rc.6. Select MCS or XTR at startup. MCS combined-consent and XTR Authentication-only live acceptance are recorded in the release guide. This candidate is not publicly published. See [combined connection setup](../docs/combined-consent-dotnet.md) and [provider selection](../docs/dual-provider.md).
+**Published prerelease:** [XTR.Identity.BlazorServer 0.1.0-rc.6](https://www.nuget.org/packages/XTR.Identity.BlazorServer/0.1.0-rc.6). Select MCS or XTR at startup. MCS combined-consent and XTR Authentication-only live acceptance are recorded in the release guide. See [combined connection setup](../docs/combined-consent-dotnet.md) and [provider selection](../docs/dual-provider.md).
 
 Install `XTR.Identity.BlazorServer` from your package feed (or use a project reference to `src/XTR.Identity.BlazorServer`). Target .NET 10.
+
+Install from NuGet.org in your application project:
+
+```powershell
+dotnet add package XTR.Identity.BlazorServer --version 0.1.0-rc.6
+```
 
 ```csharp
 using XTR.Identity;

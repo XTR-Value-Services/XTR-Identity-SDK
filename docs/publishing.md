@@ -2,7 +2,7 @@
 
 Source: https://github.com/XTR-Value-Services/XTR-Identity-SDK
 
-The source is public. NuGet and PyPI publication remain separate actions. Current versions are NuGet `0.1.0-rc.6` and Python `0.1.0rc6`. Verify package-name availability and publisher ownership before the first upload. Keep package names and versions unchanged unless intentionally preparing and validating a new candidate.
+RC6 is published on NuGet.org (`0.1.0-rc.6`) and PyPI (`0.1.0rc6`). The [successful run](https://github.com/XTR-Value-Services/XTR-Identity-SDK/actions/runs/45956173004) published source commit `821dd1ac278e8dce43d710ec3f4b786aef142646`. See [installation and release evidence](release-candidate.md). Future package changes require a new version and validation; do not rerun publication merely to update repository documentation.
 
 ## Configure GitHub
 
@@ -24,9 +24,9 @@ Use these exact values in both registries:
 | PyPI project | `xtr-identity` |
 | NuGet package glob | `XTR.Identity.*` |
 
-Allow publication of new packages as well as new versions in the NuGet policy. If you already configured the previous names, update the repository field and package glob, and replace the old PyPI pending publisher with `xtr-identity`. The workflow filename and environments remain unchanged. See [migration](xtr-identity-migration.md).
+Allow publication of new packages as well as new versions in the NuGet policy. Policies must use the current repository name and package glob above. The PyPI project `xtr-identity` now exists, so update its existing publisher when settings change. See [migration](xtr-identity-migration.md) for the earlier naming transition.
 
-On NuGet.org, open Trusted Publishing under your account and add a policy. On PyPI, add a pending publisher for the new project; its first successful upload creates the project. No long-lived publishing token is required. GitHub organization membership does not automatically grant registry package ownership.
+On NuGet.org, manage the policy under Trusted Publishing. For the existing PyPI project, manage its publisher under the project's Publishing settings. A pending publisher is needed only when creating a new project; the first successful upload converts it into a normal publisher. No long-lived publishing token is required. GitHub organization membership does not automatically grant registry package ownership.
 
 - [NuGet Trusted Publishing](https://learn.microsoft.com/en-us/nuget/nuget-org/trusted-publishing)
 - [Create a PyPI project with a Trusted Publisher](https://docs.pypi.org/trusted-publishers/creating-a-project-through-oidc/)
@@ -39,8 +39,10 @@ The Windows job builds browser assets, runs browser fixtures for both providers 
 
 ## Publish deliberately
 
-After completing release review, run the workflow on `main`, check `publish`, and enter the exact NuGet version from Directory.Build.props. Approve the two environment jobs. Only successful validation permits upload; the upload jobs use the artifacts built in that same run. Core is uploaded before the other three NuGet packages. PyPI receives only the wheel and source distribution. The workflow does not deploy provider applications or create GitHub releases/tags.
+After preparing and reviewing the next version, run the workflow on `main`, check `publish`, and enter the exact NuGet version from Directory.Build.props. Approve the two environment jobs. Only successful validation permits upload; the upload jobs use the artifacts built in that same run. Core is uploaded before the other three NuGet packages. PyPI receives only the wheel and source distribution. The workflow does not deploy provider applications or create GitHub releases/tags.
 
-Record the workflow run and source commit, and verify installation from both public registries. Then create a GitHub tag/release for that exact source commit and attach the validated artifacts. Update documentation to reflect actual publication. Do not use the earlier frozen RC6 bundle as evidence for metadata-adjusted packages; retain the new run's artifacts and inspection report.
+Record the workflow run and source commit, and verify installation from both public registries. Create a GitHub tag/release for that exact source commit and attach that run's validated artifacts. Update repository documentation to reflect publication; package-embedded README changes ship with a future package version. Retain the publication run's artifacts and inspection report rather than substituting a separate local build.
+
+For RC6, recreating the PyPI publisher resolved `invalid-publisher`. For that error, compare owner, repository, workflow filename, and environment with the token claims; use `publish.yml`, not its full path or display name. After correcting the publisher, use **Re-run failed jobs** on the original GitHub run, approving the environment again if prompted. This reuses its build artifacts and preserves successful jobs.
 
 Publication across registries is not atomic. If an upload partially succeeds, review each registry before retrying. NuGet skips versions already present; PyPI intentionally reports an existing-file conflict. Never overwrite or relabel a released artifact. If contents must change after publication, prepare a new version.

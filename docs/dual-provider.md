@@ -1,6 +1,6 @@
 # Using either MCS or XTR
 
-Preparation candidate: NuGet `0.1.0-rc.6`, Python `0.1.0rc6`. The same four SDKs serve either provider, selected once at application startup. No separate MCS packages or private authentication dependencies are required. Existing XTR RC1 artifacts remain unchanged.
+Published prerelease: NuGet `0.1.0-rc.6`, Python `0.1.0rc6`. The same four SDKs serve either provider, selected once at application startup. No separate MCS packages or private authentication dependencies are required. Existing XTR RC1 artifacts remain unchanged.
 
 | Setting | MCS | XTR |
 | --- | --- | --- |
@@ -55,4 +55,4 @@ Use `--launch-profile XTR` for the existing XTR configuration. The WASM dev serv
 
 The controlled .NET desktop, shared/Server, and Python suites exercise both provider selections. Preset assertions verify actual issuer/API defaults without network calls. The compiled WASM Connect test can override startup configuration locally for each brand using `XTR_IDENTITY_FIXTURE_CONFIG=1` and `XTR_IDENTITY_PROVIDER=MCS` or `XTR`; it intercepts provider traffic. Browser protocol/security tests use a controlled issuer.
 
-Build with `scripts/build.ps1`; Python uses `python -m build python-desktop`. Artifacts are local only. The historical RC1 XTR live record remains in [release-candidate.md](release-candidate.md). MCS schema/API/issuer rollout, Connected Applications enablement, four acceptance registrations, and approved grants are deployed. Live RC2 sign-in, profile/organization reads, and rotating renewal passed on all four platforms; WebAssembly reload and duplicate-tab isolation also passed. See the scoped results in [dual-provider validation](dual-provider-validation.md). Recheck XTR when releasing changed packages. Public publication remains a separate action; frozen RC2 archives retain their original preparation record.
+Build with `scripts/build.ps1`; Python uses `python -m build python-desktop`. These commands produce local artifacts; published RC6 is available on NuGet.org and PyPI. The historical RC1 XTR live record remains in [release-candidate-rc1.md](release-candidate-rc1.md). MCS schema/API/issuer rollout, Connected Applications enablement, four acceptance registrations, and approved grants are deployed. Live RC2 sign-in, profile/organization reads, and rotating renewal passed on all four platforms; WebAssembly reload and duplicate-tab isolation also passed. See the scoped results in [dual-provider validation](dual-provider-validation.md). Recheck XTR when releasing changed packages. See [the RC6 release guide](release-candidate.md) for public installation and publication evidence; frozen RC2 archives retain their original preparation record.

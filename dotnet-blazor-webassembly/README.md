@@ -1,8 +1,14 @@
 # Standalone Blazor WebAssembly
 
-**Combined-consent local candidate:** 0.1.0-rc.6. Select MCS or XTR at startup. MCS combined-consent and XTR Authentication-only live acceptance are recorded in the release guide. This candidate is not publicly published. See [combined connection setup](../docs/combined-consent-dotnet.md) and [provider selection](../docs/dual-provider.md).
+**Published prerelease:** [XTR.Identity.BlazorWebAssembly 0.1.0-rc.6](https://www.nuget.org/packages/XTR.Identity.BlazorWebAssembly/0.1.0-rc.6). Select MCS or XTR at startup. MCS combined-consent and XTR Authentication-only live acceptance are recorded in the release guide. See [combined connection setup](../docs/combined-consent-dotnet.md) and [provider selection](../docs/dual-provider.md).
 
 Install `XTR.Identity.BlazorWebAssembly` for .NET 10, or reference the source project under `src`. No backend host or client secret is required. Your static host must serve `index.html` for client-side routes, including authentication callbacks.
+
+Install from NuGet.org in your application project:
+
+```powershell
+dotnet add package XTR.Identity.BlazorWebAssembly --version 0.1.0-rc.6
+```
 
 ```csharp
 using XTR.Identity;

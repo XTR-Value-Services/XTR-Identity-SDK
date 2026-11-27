@@ -1,6 +1,6 @@
 # .NET 10 desktop SDK
 
-**Combined-consent local candidate:** 0.1.0-rc.6. Select MCS or XTR at startup. MCS combined-consent and XTR Authentication-only live acceptance are recorded in the release guide. This candidate is not publicly published. See [combined connection setup](../docs/combined-consent-dotnet.md) and [provider selection](../docs/dual-provider.md).
+**Published prerelease:** [XTR.Identity.Desktop 0.1.0-rc.6](https://www.nuget.org/packages/XTR.Identity.Desktop/0.1.0-rc.6). Select MCS or XTR at startup. MCS combined-consent and XTR Authentication-only live acceptance are recorded in the release guide. See [combined connection setup](../docs/combined-consent-dotnet.md) and [provider selection](../docs/dual-provider.md).
 
 Windows-first OIDC client for public MCS or XTR desktop integrations. Uses native
 .NET networking, the system browser, S256 PKCE, and Microsoft IdentityModel for
@@ -8,7 +8,7 @@ discovery and signed ID-token validation. There is no XTR.Authentication depende
 
 ## Install and configure
 
-After publication: `dotnet add package XTR.Identity.Desktop`.
+Install from NuGet.org: `dotnet add package XTR.Identity.Desktop --version 0.1.0-rc.6`.
 For source consumption, reference `XTR.Identity.Desktop/XTR.Identity.Desktop.csproj`.
 The SDK depends on the independently packaged `XTR.Identity.Core` project
 in this repository. Nothing is published by the local build commands below.

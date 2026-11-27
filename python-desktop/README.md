@@ -1,6 +1,6 @@
 # Python desktop SDK
 
-**Combined-consent local candidate:** 0.1.0rc6. Select MCS or XTR at startup. MCS combined-consent services and live two-API acceptance are verified; XTR remains Authentication-only. This candidate fixes authorization-code exchange compatibility with OpenIddict. See [provider selection and sample setup](../docs/dual-provider.md).
+**Published prerelease:** [xtr-identity 0.1.0rc6](https://pypi.org/project/xtr-identity/0.1.0rc6/). Select MCS or XTR at startup. MCS combined-consent services and live two-API acceptance are verified; XTR remains Authentication-only. RC6 includes the authorization-code exchange compatibility fix for OpenIddict. See [provider selection and sample setup](../docs/dual-provider.md).
 
 Windows-first Python 3.11+ OIDC client for MCS and XTR. Uses the system browser,
 authorization code + S256 PKCE, and a temporary HTTP listener on `127.0.0.1`.
@@ -10,10 +10,10 @@ No XTR.Authentication dependency, client secret, or private provider code is inc
 
 ## Install
 
-After publication: `python -m pip install xtr-identity`.
+Install from PyPI: `python -m pip install xtr-identity==0.1.0rc6`.
 From this source folder: `python -m pip install .` (or `-e .` for development).
 For a local wheel: `python -m pip install ../artifacts/releases/0.1.0-rc.6/packages/xtr_identity-0.1.0rc6-py3-none-any.whl`.
-These instructions do not imply that version 0.1.0rc6 is already published.
+The explicit version selects the published RC6 prerelease. PyPI provides both a wheel and a source distribution.
 
 ```python
 from xtr_identity import IdentityClient, Options, Provider
