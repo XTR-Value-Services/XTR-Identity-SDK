@@ -1,13 +1,13 @@
 # Blazor Server
 
-**Published prerelease:** [XTR.Identity.BlazorServer 0.1.0-rc.6](https://www.nuget.org/packages/XTR.Identity.BlazorServer/0.1.0-rc.6). Select MCS or XTR at startup. MCS supports combined Authentication/Valuation connections; XTR supports Authentication only. See [combined connection setup](../docs/combined-consent-dotnet.md) and [provider selection](../docs/dual-provider.md).
+**Prerelease:** [XTR.Identity.BlazorServer 0.1.0-rc.7](https://www.nuget.org/packages/XTR.Identity.BlazorServer/0.1.0-rc.7). Select MCS or XTR at startup. MCS supports combined Authentication/Valuation connections; XTR supports Authentication only. See [combined connection setup](https://github.com/XTR-Value-Services/XTR-Identity-SDK/blob/main/docs/combined-consent-dotnet.md) and [provider selection](https://github.com/XTR-Value-Services/XTR-Identity-SDK/blob/main/docs/dual-provider.md).
 
 Install `XTR.Identity.BlazorServer` from your package feed (or use a project reference to `src/XTR.Identity.BlazorServer`). Target .NET 10.
 
 Install from NuGet.org in your application project:
 
 ```powershell
-dotnet add package XTR.Identity.BlazorServer --version 0.1.0-rc.6
+dotnet add package XTR.Identity.BlazorServer --version 0.1.0-rc.7
 ```
 
 ```csharp
@@ -45,4 +45,4 @@ The sample reads an assigned public client ID from configuration and contains no
 
 ## Combined Authentication and Valuation consent
 
-Use `XtrIdentityOptions.AdditionalResources` to configure each additional API's `Resource`, HTTPS `ApiBaseAddress`, and `Scopes` at startup. One login approves all requested resources and uses one connection with separate API tokens. Request refresh approval and the required resource permissions when registering the application. See [combined .NET setup](../docs/combined-consent-dotnet.md) and [application registration](../docs/application-registration.md). Valuation access is available through MCS; XTR supports Authentication only.
+Use `XtrIdentityOptions.AdditionalResources` to configure each additional API's `Resource`, HTTPS `ApiBaseAddress`, and `Scopes` at startup. One login approves all requested resources and uses one connection with separate API tokens. Request refresh approval and the required resource permissions when registering the application. See [combined .NET setup](https://github.com/XTR-Value-Services/XTR-Identity-SDK/blob/main/docs/combined-consent-dotnet.md) and [application registration](https://github.com/XTR-Value-Services/XTR-Identity-SDK/blob/main/docs/application-registration.md). Valuation access is available through MCS; XTR supports Authentication only.

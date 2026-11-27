@@ -1,6 +1,6 @@
 # Python desktop SDK
 
-**Published prerelease:** [xtr-identity 0.1.0rc6](https://pypi.org/project/xtr-identity/0.1.0rc6/). Select MCS or XTR at startup. MCS supports combined Authentication/Valuation connections; XTR supports Authentication only. See [provider selection and sample setup](../docs/dual-provider.md).
+**Prerelease:** [xtr-identity 0.1.0rc7](https://pypi.org/project/xtr-identity/0.1.0rc7/). Select MCS or XTR at startup. MCS supports combined Authentication/Valuation connections; XTR supports Authentication only. See [provider selection and sample setup](https://github.com/XTR-Value-Services/XTR-Identity-SDK/blob/main/docs/dual-provider.md).
 
 Windows-first Python 3.11+ OIDC client for MCS and XTR. Uses the system browser,
 authorization code + S256 PKCE, and a temporary HTTP listener on `127.0.0.1`.
@@ -10,10 +10,10 @@ No client secret is required.
 
 ## Install
 
-Install from PyPI: `python -m pip install xtr-identity==0.1.0rc6`.
+Install from PyPI: `python -m pip install xtr-identity==0.1.0rc7`.
 From this source folder: `python -m pip install .` (or `-e .` for development).
-To build a local wheel, see [building from source](../docs/build-and-test.md).
-The explicit version selects the published RC6 prerelease. PyPI provides both a wheel and a source distribution.
+To build a local wheel, see [building from source](https://github.com/XTR-Value-Services/XTR-Identity-SDK/blob/main/docs/build-and-test.md).
+The explicit version selects the RC7 prerelease. PyPI provides both a wheel and a source distribution.
 
 ```python
 from xtr_identity import IdentityClient, Options, Provider
@@ -73,7 +73,7 @@ variation enabled by the provider. The SDK binds an available port before openin
 the browser. Registration, scopes, organization grants, and customer permissions
 are administered by the provider; installing a package cannot create them.
 Request native-loopback and refresh approval, including `offline_access`, for the
-default renewable session. See [application registration](../docs/application-registration.md).
+default renewable session. See [application registration](https://github.com/XTR-Value-Services/XTR-Identity-SDK/blob/main/docs/application-registration.md).
 
 ## Sessions and API methods
 

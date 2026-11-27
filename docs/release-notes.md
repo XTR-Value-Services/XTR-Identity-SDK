@@ -1,5 +1,16 @@
 # Release notes
 
+## RC7 — documentation update
+
+Package versions: NuGet `0.1.0-rc.7` and PyPI `0.1.0rc7` (prerelease).
+
+Packages: [Core](https://www.nuget.org/packages/XTR.Identity.Core/0.1.0-rc.7), [Desktop](https://www.nuget.org/packages/XTR.Identity.Desktop/0.1.0-rc.7), [Blazor Server](https://www.nuget.org/packages/XTR.Identity.BlazorServer/0.1.0-rc.7), [WebAssembly](https://www.nuget.org/packages/XTR.Identity.BlazorWebAssembly/0.1.0-rc.7), and [Python](https://pypi.org/project/xtr-identity/0.1.0rc7/).
+
+- Revised package READMEs focus on installation, application registration, API use, and hosting requirements.
+- Documentation links use full GitHub URLs so they work from package registry pages.
+- Added developer-facing registration and source-build guides.
+- No runtime behavior or public API changes from RC6. Existing RC6 application configuration and registrations remain valid.
+
 ## RC6
 
 Available on NuGet.org as `0.1.0-rc.6` and PyPI as `0.1.0rc6`. RC6 is a prerelease.

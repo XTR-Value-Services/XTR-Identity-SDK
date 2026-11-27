@@ -60,9 +60,9 @@ Existing independent resource connections are not merged. Configure the desired 
 
 Run the shared/server and desktop check executables, `npm test`, and both `node tests/browser-checks.mjs` and `node tests/combined-browser-checks.mjs` in `dotnet-blazor-webassembly` after `npm run build`. Combined fixtures exercise one browser flow, resource-bound access tokens, concurrent refresh rotation, reload/duplicate-tab behavior, target-specific denial, common disconnect and ambiguous refresh failure. They use synthetic provider responses and require no real account credentials.
 
-## Samples and published RC6
+## Samples and RC7
 
-Install the platform package from NuGet.org with `--version 0.1.0-rc.6`. All three sample applications can read Authentication and Valuation using the same connection, without another sign-in for the second API. RC6 is a published prerelease; the optional local build feed remains available for source development.
+Install the platform package from NuGet.org with `--version 0.1.0-rc.7`. All three sample applications can read Authentication and Valuation using the same connection, without another sign-in for the second API. RC7 is a documentation-only prerelease; the optional local build feed remains available for source development.
 
 For WinForms, set `XTR_IDENTITY_PROVIDER=MCS`, your assigned `XTR_IDENTITY_CLIENT_ID`, and `XTR_IDENTITY_ENABLE_VALUATION=true`. For Server, configure `XtrIdentity__Provider=MCS`, your assigned `XtrIdentity__ClientId`, and `XtrIdentity__EnableValuation=true`. For WASM, set the corresponding `Provider`, `ClientId`, and `EnableValuation` values under `XtrIdentity` in its startup JSON. The opt-in adds only `valuation.plugins.read` and `valuation.models.read` for the fixed public MCS Valuation API base.
 

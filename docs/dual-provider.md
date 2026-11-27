@@ -1,6 +1,6 @@
 # Using either MCS or XTR
 
-Published prerelease: NuGet `0.1.0-rc.6`, Python `0.1.0rc6`. The same four SDKs serve either provider, selected once at application startup.
+Prerelease versions: NuGet `0.1.0-rc.7`, Python `0.1.0rc7`. The same four SDKs serve either provider, selected once at application startup.
 
 | Setting | MCS | XTR |
 | --- | --- | --- |

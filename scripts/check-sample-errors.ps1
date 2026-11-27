@@ -1,6 +1,6 @@
 param(
     [Parameter(Mandatory)][string]$PackageDirectory,
-    [string]$Version = '0.1.0-rc.6'
+    [string]$Version = '0.1.0-rc.7'
 )
 $ErrorActionPreference = 'Stop'
 $Root = Split-Path $PSScriptRoot -Parent

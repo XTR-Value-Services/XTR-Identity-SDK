@@ -1,13 +1,13 @@
 # Standalone Blazor WebAssembly
 
-**Published prerelease:** [XTR.Identity.BlazorWebAssembly 0.1.0-rc.6](https://www.nuget.org/packages/XTR.Identity.BlazorWebAssembly/0.1.0-rc.6). Select MCS or XTR at startup. MCS supports combined Authentication/Valuation connections; XTR supports Authentication only. See [combined connection setup](../docs/combined-consent-dotnet.md) and [provider selection](../docs/dual-provider.md).
+**Prerelease:** [XTR.Identity.BlazorWebAssembly 0.1.0-rc.7](https://www.nuget.org/packages/XTR.Identity.BlazorWebAssembly/0.1.0-rc.7). Select MCS or XTR at startup. MCS supports combined Authentication/Valuation connections; XTR supports Authentication only. See [combined connection setup](https://github.com/XTR-Value-Services/XTR-Identity-SDK/blob/main/docs/combined-consent-dotnet.md) and [provider selection](https://github.com/XTR-Value-Services/XTR-Identity-SDK/blob/main/docs/dual-provider.md).
 
 Install `XTR.Identity.BlazorWebAssembly` for .NET 10, or reference the source project under `src`. No backend host or client secret is required. Your static host must serve `index.html` for client-side routes, including authentication callbacks.
 
 Install from NuGet.org in your application project:
 
 ```powershell
-dotnet add package XTR.Identity.BlazorWebAssembly --version 0.1.0-rc.6
+dotnet add package XTR.Identity.BlazorWebAssembly --version 0.1.0-rc.7
 ```
 
 ```csharp
@@ -52,7 +52,7 @@ Set the assigned public client ID in `examples/WasmSample/wwwroot/appsettings.js
 
 The checked-in browser bundle is included in the NuGet package. To rebuild browser source: `npm ci`, `npm run build`, `npm test` from this directory. Then `dotnet build src/XTR.Identity.BlazorWebAssembly` and `dotnet pack src/XTR.Identity.BlazorWebAssembly -o ../artifacts/packages`. Package installation does not require Node.js.
 
-Run `npm run test:browser` for the protocol browser checks in `tests/browser-checks.mjs`; they use synthetic HTTPS routes and headless Edge on Windows (Playwright Chromium elsewhere, or `BROWSER_EXECUTABLE`). They do not authenticate against production. See [building and testing from source](../docs/build-and-test.md) for related commands.
+Run `npm run test:browser` for the protocol browser checks in `tests/browser-checks.mjs`; they use synthetic HTTPS routes and headless Edge on Windows (Playwright Chromium elsewhere, or `BROWSER_EXECUTABLE`). They do not authenticate against production. See [building and testing from source](https://github.com/XTR-Value-Services/XTR-Identity-SDK/blob/main/docs/build-and-test.md) for related commands.
 
 Run `node tests/sample-smoke.mjs https://localhost:7443/` against the running sample to check library routing, packaged assets, anonymous API handling, and route reloads. Provider requests are blocked by this test.
 
@@ -60,4 +60,4 @@ Run `node --use-system-ca tests/sample-connect.mjs https://localhost:7443/` (set
 
 ## Combined Authentication and Valuation consent
 
-Use `XtrIdentityOptions.AdditionalResources` to configure each additional API's `Resource`, HTTPS `ApiBaseAddress`, and `Scopes` at startup. One login approves all requested resources and uses one connection with separate API tokens. Request refresh approval and the required resource permissions when registering the application. See [combined .NET setup](../docs/combined-consent-dotnet.md) and [application registration](../docs/application-registration.md). Valuation access is available through MCS; XTR supports Authentication only.
+Use `XtrIdentityOptions.AdditionalResources` to configure each additional API's `Resource`, HTTPS `ApiBaseAddress`, and `Scopes` at startup. One login approves all requested resources and uses one connection with separate API tokens. Request refresh approval and the required resource permissions when registering the application. See [combined .NET setup](https://github.com/XTR-Value-Services/XTR-Identity-SDK/blob/main/docs/combined-consent-dotnet.md) and [application registration](https://github.com/XTR-Value-Services/XTR-Identity-SDK/blob/main/docs/application-registration.md). Valuation access is available through MCS; XTR supports Authentication only.

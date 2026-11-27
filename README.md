@@ -4,22 +4,22 @@ Add sign-in, organization selection, and authenticated API access to Python and 
 
 | Platform | Quickstart | Package |
 | --- | --- | --- |
-| Python desktop | [Python desktop](python-desktop/README.md) | [xtr-identity](https://pypi.org/project/xtr-identity/0.1.0rc6/) |
-| .NET 10 desktop | [.NET desktop](dotnet-desktop/README.md) | [XTR.Identity.Desktop](https://www.nuget.org/packages/XTR.Identity.Desktop/0.1.0-rc.6) |
-| .NET 10 Blazor Server | [Blazor Server](dotnet-blazor-server/README.md) | [XTR.Identity.BlazorServer](https://www.nuget.org/packages/XTR.Identity.BlazorServer/0.1.0-rc.6) |
-| .NET 10 Blazor WebAssembly | [WebAssembly](dotnet-blazor-webassembly/README.md) | [XTR.Identity.BlazorWebAssembly](https://www.nuget.org/packages/XTR.Identity.BlazorWebAssembly/0.1.0-rc.6) |
+| Python desktop | [Python desktop](python-desktop/README.md) | [xtr-identity](https://pypi.org/project/xtr-identity/0.1.0rc7/) |
+| .NET 10 desktop | [.NET desktop](dotnet-desktop/README.md) | [XTR.Identity.Desktop](https://www.nuget.org/packages/XTR.Identity.Desktop/0.1.0-rc.7) |
+| .NET 10 Blazor Server | [Blazor Server](dotnet-blazor-server/README.md) | [XTR.Identity.BlazorServer](https://www.nuget.org/packages/XTR.Identity.BlazorServer/0.1.0-rc.7) |
+| .NET 10 Blazor WebAssembly | [WebAssembly](dotnet-blazor-webassembly/README.md) | [XTR.Identity.BlazorWebAssembly](https://www.nuget.org/packages/XTR.Identity.BlazorWebAssembly/0.1.0-rc.7) |
 
-The .NET platform packages include [XTR.Identity.Core](https://www.nuget.org/packages/XTR.Identity.Core/0.1.0-rc.6) as a dependency. Python requires 3.11+; the .NET packages target .NET 10. Desktop examples target Windows.
+The .NET platform packages include [XTR.Identity.Core](https://www.nuget.org/packages/XTR.Identity.Core/0.1.0-rc.7) as a dependency. Python requires 3.11+; the .NET packages target .NET 10. Desktop examples target Windows.
 
 ## Install
 
-RC6 is available as a prerelease. Choose the command for your application; run a .NET command in its project directory.
+RC7 is a documentation-only prerelease. Choose the command for your application; run a .NET command in its project directory.
 
 ```powershell
-dotnet add package XTR.Identity.Desktop --version 0.1.0-rc.6
-dotnet add package XTR.Identity.BlazorServer --version 0.1.0-rc.6
-dotnet add package XTR.Identity.BlazorWebAssembly --version 0.1.0-rc.6
-python -m pip install xtr-identity==0.1.0rc6
+dotnet add package XTR.Identity.Desktop --version 0.1.0-rc.7
+dotnet add package XTR.Identity.BlazorServer --version 0.1.0-rc.7
+dotnet add package XTR.Identity.BlazorWebAssembly --version 0.1.0-rc.7
+python -m pip install xtr-identity==0.1.0rc7
 ```
 
 Use the explicit version to select this prerelease. See [release notes](docs/release-notes.md) for supported features and limitations, or the [migration guide](docs/xtr-identity-migration.md) if you used the earlier package names.

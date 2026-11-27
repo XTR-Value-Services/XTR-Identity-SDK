@@ -1,6 +1,6 @@
 # .NET 10 desktop SDK
 
-**Published prerelease:** [XTR.Identity.Desktop 0.1.0-rc.6](https://www.nuget.org/packages/XTR.Identity.Desktop/0.1.0-rc.6). Select MCS or XTR at startup. MCS supports combined Authentication/Valuation connections; XTR supports Authentication only. See [combined connection setup](../docs/combined-consent-dotnet.md) and [provider selection](../docs/dual-provider.md).
+**Prerelease:** [XTR.Identity.Desktop 0.1.0-rc.7](https://www.nuget.org/packages/XTR.Identity.Desktop/0.1.0-rc.7). Select MCS or XTR at startup. MCS supports combined Authentication/Valuation connections; XTR supports Authentication only. See [combined connection setup](https://github.com/XTR-Value-Services/XTR-Identity-SDK/blob/main/docs/combined-consent-dotnet.md) and [provider selection](https://github.com/XTR-Value-Services/XTR-Identity-SDK/blob/main/docs/dual-provider.md).
 
 Windows-first OIDC client for public MCS or XTR desktop integrations. Uses native
 .NET networking, the system browser, S256 PKCE, and Microsoft IdentityModel for
@@ -8,7 +8,7 @@ discovery and signed ID-token validation.
 
 ## Install and configure
 
-Install from NuGet.org: `dotnet add package XTR.Identity.Desktop --version 0.1.0-rc.6`.
+Install from NuGet.org: `dotnet add package XTR.Identity.Desktop --version 0.1.0-rc.7`.
 For source consumption, reference `XTR.Identity.Desktop/XTR.Identity.Desktop.csproj`.
 The SDK depends on the independently packaged `XTR.Identity.Core` project
 in this repository. Nothing is published by the local build commands below.
@@ -44,7 +44,7 @@ support for native loopback port variation. The
 SDK binds an available loopback port before opening the browser. Provider-managed
 registration, organization grants and scopes are prerequisites. Request native-loopback
 and refresh approval, including `offline_access`, for the default renewable session.
-No client secret belongs in the desktop application. See [application registration](../docs/application-registration.md).
+No client secret belongs in the desktop application. See [application registration](https://github.com/XTR-Value-Services/XTR-Identity-SDK/blob/main/docs/application-registration.md).
 
 ## Lifetime and API use
 
@@ -90,4 +90,4 @@ a clean application. No package publication is performed. Source is MIT licensed
 
 ## Combined Authentication and Valuation consent
 
-Use `XtrIdentityOptions.AdditionalResources` to configure each additional API's `Resource`, HTTPS `ApiBaseAddress`, and `Scopes` at startup. One login approves all requested resources and uses one connection with separate API tokens. Request refresh approval and the required resource permissions when registering the application. See [combined .NET setup](../docs/combined-consent-dotnet.md) and [application registration](../docs/application-registration.md). Valuation access is available through MCS; XTR supports Authentication only.
+Use `XtrIdentityOptions.AdditionalResources` to configure each additional API's `Resource`, HTTPS `ApiBaseAddress`, and `Scopes` at startup. One login approves all requested resources and uses one connection with separate API tokens. Request refresh approval and the required resource permissions when registering the application. See [combined .NET setup](https://github.com/XTR-Value-Services/XTR-Identity-SDK/blob/main/docs/combined-consent-dotnet.md) and [application registration](https://github.com/XTR-Value-Services/XTR-Identity-SDK/blob/main/docs/application-registration.md). Valuation access is available through MCS; XTR supports Authentication only.

@@ -54,7 +54,7 @@ To exercise the samples and protocol checks against locally installed NuGet pack
 
 ```powershell
 python scripts/check-clean-consumers.py
-./scripts/check-sample-errors.ps1 -PackageDirectory ./artifacts/packages -Version 0.1.0-rc.6
+./scripts/check-sample-errors.ps1 -PackageDirectory ./artifacts/packages -Version 0.1.0-rc.7
 ```
 
 `check-clean-consumers.py` creates isolated consumers and a new NuGet cache under `artifacts/clean-consumers`. For a different source version, use the version declared in `Directory.Build.props` in the sample-error command.

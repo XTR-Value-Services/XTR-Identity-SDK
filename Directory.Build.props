@@ -3,7 +3,7 @@
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
-    <Version>0.1.0-rc.6</Version>
+    <Version>0.1.0-rc.7</Version>
     <Authors>XTR Identity SDK contributors</Authors>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <RepositoryUrl>https://github.com/XTR-Value-Services/XTR-Identity-SDK</RepositoryUrl>
