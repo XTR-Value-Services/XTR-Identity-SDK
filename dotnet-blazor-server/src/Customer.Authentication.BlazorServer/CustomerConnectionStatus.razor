@@ -1,0 +1,17 @@
+@using Microsoft.AspNetCore.Components.Authorization
+@using Microsoft.AspNetCore.Components
+@inject NavigationManager Navigation
+
+<AuthorizeView>
+    <Authorized>
+        <a href="@AccountAddress">Customer connection</a>
+    </Authorized>
+    <NotAuthorized>
+        <a href="@LoginAddress">Connect customer account</a>
+    </NotAuthorized>
+</AuthorizeView>
+
+@code {
+    private string AccountAddress => new Uri(new Uri(Navigation.BaseUri), "customer-auth").AbsoluteUri;
+    private string LoginAddress => new Uri(new Uri(Navigation.BaseUri), "customer-auth/login").AbsoluteUri;
+}

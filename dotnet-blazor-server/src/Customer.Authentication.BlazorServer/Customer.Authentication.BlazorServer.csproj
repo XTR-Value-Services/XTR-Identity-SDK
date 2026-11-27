@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk.Razor">
+  <PropertyGroup>
+    <Description>Startup integration and account UI for MCS/XTR Blazor Server authentication.</Description>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.OpenIdConnect" Version="10.0.12" />
+    <ProjectReference Include="../../../shared/Customer.Authentication.Core/Customer.Authentication.Core.csproj" />
+    <None Include="../../README.md" Pack="true" PackagePath="/README.md" />
+  </ItemGroup>
+</Project>

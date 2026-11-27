@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup><IsPackable>false</IsPackable></PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/Customer.Authentication.BlazorServer/Customer.Authentication.BlazorServer.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="../../../examples/Shared/CombinedSample.cs" Link="CombinedSample.cs" />
+  </ItemGroup>
+</Project>

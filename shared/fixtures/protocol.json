@@ -1,0 +1,29 @@
+{
+  "description": "Public, synthetic protocol vectors; never production credentials.",
+  "pkceS256": {
+    "source": "RFC 7636 Appendix B",
+    "verifier": "dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk",
+    "challenge": "E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM"
+  },
+  "connection": {
+    "resource": "urn:xtr:authentication-api",
+    "scopes": ["openid", "profile", "offline_access", "auth.profile.read", "auth.organizations.read"],
+    "accessLifetimeSeconds": 300,
+    "absoluteLifetimeSeconds": 86400,
+    "expiryResponseField": "connection_expires_at",
+    "organizationHeader": "MCS-Organization-Id"
+  },
+  "syntheticDiscovery": {
+    "issuer": "https://issuer.example.test/",
+    "authorization_endpoint": "https://issuer.example.test/connect/authorize",
+    "token_endpoint": "https://issuer.example.test/connect/token",
+    "revocation_endpoint": "https://issuer.example.test/connect/revoke",
+    "jwks_uri": "https://issuer.example.test/.well-known/jwks",
+    "response_types_supported": ["code"],
+    "grant_types_supported": ["authorization_code", "refresh_token"],
+    "code_challenge_methods_supported": ["S256"],
+    "id_token_signing_alg_values_supported": ["RS256"],
+    "subject_types_supported": ["public"],
+    "token_endpoint_auth_methods_supported": ["none"]
+  }
+}

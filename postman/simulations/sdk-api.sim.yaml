@@ -1,0 +1,7 @@
+simulation: customer-sdk-api
+routing: path
+mocks:
+  - name: authentication-api
+    routeKey: auth
+    origin: [api.fixture.invalid]
+    path: postman/mocks/authentication-api/config.yaml

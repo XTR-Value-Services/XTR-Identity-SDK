@@ -1,0 +1,13 @@
+@page "/authentication/{Action}"
+
+<RemoteAuthenticatorView Action="@Action">
+    <LoggingIn><p role="status">Connecting to your account…</p></LoggingIn>
+    <CompletingLoggingIn><p role="status">Verifying your connection…</p></CompletingLoggingIn>
+    <LogInFailed><p role="alert">The connection could not be completed. <a href="customer-account">Return to your account</a> to try again.</p></LogInFailed>
+    <LogOutSucceeded><p>You have signed out of this application. <a href="customer-account">Return to your account</a>.</p></LogOutSucceeded>
+</RemoteAuthenticatorView>
+
+@code {
+    [Parameter]
+    public string? Action { get; set; }
+}

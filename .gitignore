@@ -1,0 +1,12 @@
+**/bin/
+**/obj/
+**/__pycache__/
+**/*.egg-info/
+**/.venv/
+**/.pytest_cache/
+**/node_modules/
+artifacts/
+**/dist/
+**/build/
+*.user
+.env

@@ -1,0 +1,18 @@
+{
+  "profiles": {
+    "XTR": {
+      "commandName": "Project",
+      "environmentVariables": {
+        "CUSTOMER_AUTH_CLIENT_ID": "xtr-sdk-dotnet-desktop",
+        "CUSTOMER_AUTH_PROVIDER": "XTR"
+      }
+    },
+    "MCS": {
+      "commandName": "Project",
+      "environmentVariables": {
+        "CUSTOMER_AUTH_CLIENT_ID": "",
+        "CUSTOMER_AUTH_PROVIDER": "MCS"
+      }
+    }
+  }
+}

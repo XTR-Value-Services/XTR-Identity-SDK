@@ -1,0 +1,18 @@
+{
+  "name": "customer-authentication-blazor-webassembly-assets",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/write-notices.mjs && esbuild browser/customer-authentication.js --bundle --format=esm --platform=browser --target=es2022 --inject:browser/transport.js --outfile=src/Customer.Authentication.BlazorWebAssembly/wwwroot/customer-authentication.js --legal-comments=linked",
+    "test": "node --test tests/*.test.mjs",
+    "test:browser": "node tests/browser-checks.mjs"
+  },
+  "dependencies": {
+    "jose": "6.2.18",
+    "oidc-client-ts": "3.5.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "playwright": "1.65.1"
+  }
+}

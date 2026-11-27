@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <OutputType>WinExe</OutputType>
+    <UseWindowsForms>true</UseWindowsForms>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../Customer.Authentication.Desktop/Customer.Authentication.Desktop.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="../../../examples/Shared/CombinedSample.cs" Link="CombinedSample.cs" />
+  </ItemGroup>
+</Project>

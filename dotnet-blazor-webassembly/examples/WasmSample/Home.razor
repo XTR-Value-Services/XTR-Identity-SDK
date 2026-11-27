@@ -1,0 +1,113 @@
+@page "/"
+@inject CustomerApiClient Api
+@using Customer.Authentication.Examples
+@inject CustomerAuthenticationOptions Options
+@using Customer.Authentication.BlazorWebAssembly
+@inject ICustomerTokenProvider Connection
+@inject CustomerBrowserHttpClient Http
+@using Microsoft.AspNetCore.Components.WebAssembly.Authentication
+
+<PageTitle>Customer Authentication sample</PageTitle>
+<h1>Customer Authentication</h1>
+<p>This application runs entirely in your browser. Connect through the Customer account page.</p>
+<button disabled="@Busy" @onclick="ReadProfileAsync">Read profile</button>
+    <button disabled="@Busy" @onclick="LoadOrganizationsAsync">Load organizations</button>
+    @if (Options.GetResources().Contains(CombinedSample.ValuationResource))
+    {
+        <label>Organization
+            <select disabled="@Busy" @bind="SelectedOrganization">
+                <option value="@Guid.Empty">Select an approved organization</option>
+                @foreach (CustomerOrganization Organization in Organizations)
+                {
+                    <option value="@Organization.OrganizationId">@Organization.OrganizationName</option>
+                }
+            </select>
+        </label>
+        <button disabled="@(Busy || SelectedOrganization == Guid.Empty)" @onclick="ReadValuationAsync">Run Valuation reads</button>
+    }
+<pre role="status" style="white-space: pre-wrap">@Message</pre>
+
+@code {
+    private string? Message;
+
+    private CustomerOrganization[] Organizations = Array.Empty<CustomerOrganization>();
+    private Guid SelectedOrganization;
+    private bool Busy;
+
+    private async Task ReadProfileAsync()
+    {
+        await RunAsync(async () =>
+        {
+            CustomerProfile Profile = await Api.GetMeAsync();
+            Message = Profile.DisplayName ?? Profile.Subject;
+        });
+    }
+
+    private async Task LoadOrganizationsAsync()
+    {
+        await RunAsync(async () =>
+        {
+            Organizations = await CombinedSample.LoadOrganizationsAsync(Api);
+            SelectedOrganization = Guid.Empty;
+            Message = string.Join(Environment.NewLine, Organizations.Select(Item => Item.OrganizationName));
+        });
+    }
+
+    private async Task ReadValuationAsync()
+    {
+        await RunAsync(async () =>
+        {
+            CustomerApiClient Valuation = new CustomerApiClient(Http, Options, Connection, CombinedSample.ValuationResource);
+            Message = await CombinedSample.ReadValuationAsync(Valuation, SelectedOrganization);
+        });
+    }
+
+    private async Task RunAsync(Func<Task> action)
+    {
+        if (Busy)
+        {
+            return;
+        }
+        Busy = true;
+        try
+        {
+            await action();
+        }
+        catch (CustomerAuthenticationException Failure)
+        {
+            Message = Failure.Code == "reconnect_required" ? "Connect your account to read your profile." : Failure.Message;
+        }
+        catch (AccessTokenNotAvailableException)
+        {
+            Message = "Connect your account to read your profile.";
+        }
+        catch (HttpRequestException Failure) when (Failure.StatusCode == System.Net.HttpStatusCode.Unauthorized)
+        {
+            Message = "Authentication rejected (HTTP 401). Connect again using the Customer account page.";
+        }
+        catch (HttpRequestException Failure) when (Failure.StatusCode == System.Net.HttpStatusCode.Forbidden)
+        {
+            Message = "Access denied (HTTP 403). Check the application's approved permissions and organization access.";
+        }
+        catch (HttpRequestException Failure) when (Failure.StatusCode is null)
+        {
+            Message = "The browser could not reach the API. Check your connection and try again.";
+        }
+        catch (HttpRequestException Failure)
+        {
+            Message = $"The API returned HTTP {(int)Failure.StatusCode!.Value}. Try again later.";
+        }
+        catch (System.Text.Json.JsonException)
+        {
+            Message = "The API returned an invalid JSON response.";
+        }
+        catch (OperationCanceledException)
+        {
+            Message = "The API request timed out or was cancelled. Try again.";
+        }
+        finally
+        {
+            Busy = false;
+        }
+    }
+}

@@ -1,0 +1,31 @@
+<Solution>
+  <Folder Name="/dotnet-blazor-server/" />
+  <Folder Name="/dotnet-blazor-server/examples/">
+    <Project Path="dotnet-blazor-server/examples/ServerSample/ServerSample.csproj" />
+  </Folder>
+  <Folder Name="/dotnet-blazor-server/src/">
+    <Project Path="dotnet-blazor-server/src/Customer.Authentication.BlazorServer/Customer.Authentication.BlazorServer.csproj" />
+  </Folder>
+  <Folder Name="/dotnet-blazor-webassembly/" />
+  <Folder Name="/dotnet-blazor-webassembly/examples/">
+    <Project Path="dotnet-blazor-webassembly/examples/WasmSample/WasmSample.csproj" />
+  </Folder>
+  <Folder Name="/dotnet-blazor-webassembly/src/">
+    <Project Path="dotnet-blazor-webassembly/src/Customer.Authentication.BlazorWebAssembly/Customer.Authentication.BlazorWebAssembly.csproj" />
+  </Folder>
+  <Folder Name="/dotnet-desktop/">
+    <Project Path="dotnet-desktop/Customer.Authentication.Desktop/Customer.Authentication.Desktop.csproj" />
+  </Folder>
+  <Folder Name="/dotnet-desktop/examples/">
+    <Project Path="dotnet-desktop/examples/WinFormsSample/WinFormsSample.csproj" />
+  </Folder>
+  <Folder Name="/dotnet-desktop/tests/">
+    <Project Path="dotnet-desktop/tests/Customer.Authentication.Desktop.Checks/Customer.Authentication.Desktop.Checks.csproj" />
+  </Folder>
+  <Folder Name="/shared/">
+    <Project Path="shared/Customer.Authentication.Core/Customer.Authentication.Core.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Customer.Authentication.Checks/Customer.Authentication.Checks.csproj" />
+  </Folder>
+</Solution>

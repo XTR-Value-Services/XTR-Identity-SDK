@@ -1,0 +1,10 @@
+version: 1
+name: customer-sdk-api
+slug: customer-sdk-api
+protocol: http
+port: 4539
+interceptRequests: true
+scenarios:
+  - name: default
+    path: ./default.js
+    default: true

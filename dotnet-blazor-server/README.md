@@ -1,0 +1,42 @@
+# Blazor Server
+
+**Combined-consent local candidate:** 0.1.0-rc.5. Select MCS or XTR at startup. MCS combined-consent and XTR Authentication-only live acceptance are recorded in the release guide. This candidate is not publicly published. See [combined connection setup](../docs/combined-consent-dotnet.md) and [provider selection](../docs/dual-provider.md).
+
+Install `Customer.Authentication.BlazorServer` from your package feed (or use a project reference to `src/Customer.Authentication.BlazorServer`). Target .NET 10.
+
+```csharp
+using Customer.Authentication;
+using Customer.Authentication.BlazorServer;
+
+builder.Services.AddRazorComponents().AddInteractiveServerComponents();
+builder.Services.AddCustomerAuthentication(Options =>
+{
+    Options.Provider = CustomerProvider.XTR;
+    Options.ClientId = builder.Configuration["CustomerAuthentication:ClientId"]!;
+});
+// After builder.Build(), before mapping application components:
+app.UseAuthentication();
+app.UseAuthorization();
+app.UseAntiforgery();
+app.MapCustomerAuthentication();
+```
+
+Register the exact HTTPS callback `https://your-app.example/customer-auth/callback` with your provider. Include the application's PathBase if hosted below the origin root. Your registration needs the default scopes, refresh approval, and organization grants. No client secret is used.
+
+The standalone `/customer-auth` page handles login, connection status, organization selection, local logout, and remote revocation. Optionally place `<CustomerConnectionStatus />` in your layout. In interactive components inject `CustomerApiClient` and `CustomerServerConnection`; pass the selected organization explicitly when calling organization-specific helpers. Authentication transitions perform full-page navigation to establish a new circuit.
+
+Tokens stay in the server session store, not cookies or HTML. `ICustomerSessionStore` is an extensibility point: its default is memory-only and single-instance. Multiple replicas require a shared implementation with atomic exclusive refresh leases plus shared ASP.NET Data Protection keys. A restart loses memory sessions and requires sign-in.
+
+A custom store must keep opaque cookie ticket keys separate from immutable `customer_session` connection IDs. `ITicketStore` methods address cookie keys; `RetrieveConnectionAsync`, `RenewConnectionAsync`, and `RemoveConnectionAsync` address immutable connections. A new OIDC callback can renew an existing cookie key: replace its mapping atomically and terminally remove the previous connection. Never let an old circuit ID resolve the replacement account. Connection renewal must preserve its subject and absolute expiry, return `false` after removal, and run under `AcquireAsync`. Cookie replacement/removal must be atomic independently of the connection lease; a late refresh must not restore a replaced or logged-out connection. Sliding cookie renewal is disabled.
+
+The OIDC backchannel pins discovery, signing-key, token, and revocation requests to the configured HTTPS issuer origin and refuses redirects. Authorization destinations are also checked before browser navigation. The API uses a separate transport; changing an API address does not change the issuer trust boundary.
+
+Use this package's named cookie/OIDC schemes deliberately when integrating an app that already has authentication. It preserves existing default schemes; the host must arrange its Blazor principal to use the customer cookie for customer components. Configure trusted forwarded headers and PathBase before authentication middleware. Never accept forwarded hosts from untrusted proxies.
+
+Refresh is serialized per session, rotates credentials, and never extends the original 24-hour connection. An ambiguous renewal clears the session instead of reusing an old refresh token. Local logout does not revoke the provider connection; disconnect revokes it and reports failures. Neither action signs the user out of the provider's own login session.
+
+The sample reads an assigned public client ID from configuration and contains no credentials. Build locally from this folder with `dotnet build src/Customer.Authentication.BlazorServer` and pack with `dotnet pack src/Customer.Authentication.BlazorServer -o ../artifacts/packages`.
+
+## Combined Authentication and Valuation consent
+
+The combined-consent source candidate adds `CustomerAuthenticationOptions.AdditionalResources`. Configure each additional API's `Resource`, HTTPS `ApiBaseAddress`, and `Scopes` at startup. One login approves all requested resources and uses one rotating refresh connection with separate API tokens. Existing single-resource setup remains supported. Combined setup requires approved `offline_access` and the matching backend/issuer rollout. See [combined .NET setup and API clients](../docs/combined-consent-dotnet.md). XTR has no deployed Valuation API; combined Authentication/Valuation testing uses MCS.
