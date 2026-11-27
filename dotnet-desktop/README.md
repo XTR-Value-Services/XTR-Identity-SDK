@@ -1,10 +1,10 @@
 # .NET 10 desktop SDK
 
-**Published prerelease:** [XTR.Identity.Desktop 0.1.0-rc.6](https://www.nuget.org/packages/XTR.Identity.Desktop/0.1.0-rc.6). Select MCS or XTR at startup. MCS combined-consent and XTR Authentication-only live acceptance are recorded in the release guide. See [combined connection setup](../docs/combined-consent-dotnet.md) and [provider selection](../docs/dual-provider.md).
+**Published prerelease:** [XTR.Identity.Desktop 0.1.0-rc.6](https://www.nuget.org/packages/XTR.Identity.Desktop/0.1.0-rc.6). Select MCS or XTR at startup. MCS supports combined Authentication/Valuation connections; XTR supports Authentication only. See [combined connection setup](../docs/combined-consent-dotnet.md) and [provider selection](../docs/dual-provider.md).
 
 Windows-first OIDC client for public MCS or XTR desktop integrations. Uses native
 .NET networking, the system browser, S256 PKCE, and Microsoft IdentityModel for
-discovery and signed ID-token validation. There is no XTR.Authentication dependency.
+discovery and signed ID-token validation.
 
 ## Install and configure
 
@@ -37,16 +37,14 @@ One connection may include multiple startup-configured resources under combined 
 Both providers use `urn:xtr:authentication-api` for directory calls. MCS Valuation can
 be added through `AdditionalResources` with its explicit API base and approved scopes.
 The SDK obtains a separate access token for each API while sharing one refresh family.
-XTR has no deployed Valuation API.
+XTR supports Authentication only.
 
-Register a native/public client and `http://127.0.0.1/callback` (or an explicit
-registered port), with provider support for native loopback port variation. The
+Register a native/public client and `http://127.0.0.1/callback`, with provider
+support for native loopback port variation. The
 SDK binds an available loopback port before opening the browser. Provider-managed
-registration, organization grants and scopes are prerequisites. The provider's
-native-client and refresh changes must be deployed before using an older HTTPS-only,
-no-refresh registration. No client secret belongs in the desktop application.
-Provider registration uses `ApplicationType="native"`, `AllowRefreshTokens=true`,
-and an approved `offline_access` scope for the default renewable session.
+registration, organization grants and scopes are prerequisites. Request native-loopback
+and refresh approval, including `offline_access`, for the default renewable session.
+No client secret belongs in the desktop application. See [application registration](../docs/application-registration.md).
 
 ## Lifetime and API use
 
@@ -72,8 +70,8 @@ to prevent bearer tokens being forwarded through redirects. Writes are never ret
 
 ## Example, tests, packaging
 
-Set `XTR_IDENTITY_CLIENT_ID`, optionally `XTR_IDENTITY_PROVIDER=XTR`, then run
-`dotnet run --project examples/WinFormsSample`. The WinForms example requires Windows
+Set both `XTR_IDENTITY_CLIENT_ID` and `XTR_IDENTITY_PROVIDER` (`MCS` or `XTR`), then run
+`dotnet run --project examples/WinFormsSample --no-launch-profile` from this directory. The WinForms example requires Windows
 and .NET 10 Desktop Runtime; the library itself targets `net10.0`.
 
 From the repository root:
@@ -92,4 +90,4 @@ a clean application. No package publication is performed. Source is MIT licensed
 
 ## Combined Authentication and Valuation consent
 
-The combined-consent source candidate adds `XtrIdentityOptions.AdditionalResources`. Configure each additional API's `Resource`, HTTPS `ApiBaseAddress`, and `Scopes` at startup. One login approves all requested resources and uses one rotating refresh connection with separate API tokens. Existing single-resource setup remains supported. Combined setup requires approved `offline_access` and the matching backend/issuer rollout. See [combined .NET setup and API clients](../docs/combined-consent-dotnet.md). XTR has no deployed Valuation API; combined Authentication/Valuation testing uses MCS.
+Use `XtrIdentityOptions.AdditionalResources` to configure each additional API's `Resource`, HTTPS `ApiBaseAddress`, and `Scopes` at startup. One login approves all requested resources and uses one connection with separate API tokens. Request refresh approval and the required resource permissions when registering the application. See [combined .NET setup](../docs/combined-consent-dotnet.md) and [application registration](../docs/application-registration.md). Valuation access is available through MCS; XTR supports Authentication only.

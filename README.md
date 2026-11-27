@@ -1,26 +1,19 @@
 # XTR Identity SDKs
 
-Public source and installable SDKs for third-party OIDC connections to **MCS** or **XTR**.
-Select one provider at application startup. No package depends on `XTR.Authentication`.
+Add sign-in, organization selection, and authenticated API access to Python and .NET applications using **MCS** or **XTR**. Select one provider at application startup. MCS supports Authentication and Valuation through one connection; XTR supports Authentication only.
 
-RC6 is published on NuGet.org and PyPI. It renames the public packages and APIs to **XTR.Identity**. Existing prerelease consumers should follow the [migration guide](docs/xtr-identity-migration.md). MCS combined-consent and XTR Authentication-only behavior are unchanged.
-
-| Platform | Source and quickstart | Package |
+| Platform | Quickstart | Package |
 | --- | --- | --- |
-| Python desktop | [python-desktop](python-desktop/README.md) | [xtr-identity](https://pypi.org/project/xtr-identity/0.1.0rc6/) |
-| .NET 10 desktop | [dotnet-desktop](dotnet-desktop/README.md) | [XTR.Identity.Desktop](https://www.nuget.org/packages/XTR.Identity.Desktop/0.1.0-rc.6) |
-| .NET 10 Blazor Server | [dotnet-blazor-server](dotnet-blazor-server/README.md) | [XTR.Identity.BlazorServer](https://www.nuget.org/packages/XTR.Identity.BlazorServer/0.1.0-rc.6) |
-| .NET 10 Blazor WebAssembly | [dotnet-blazor-webassembly](dotnet-blazor-webassembly/README.md) | [XTR.Identity.BlazorWebAssembly](https://www.nuget.org/packages/XTR.Identity.BlazorWebAssembly/0.1.0-rc.6) |
+| Python desktop | [Python desktop](python-desktop/README.md) | [xtr-identity](https://pypi.org/project/xtr-identity/0.1.0rc6/) |
+| .NET 10 desktop | [.NET desktop](dotnet-desktop/README.md) | [XTR.Identity.Desktop](https://www.nuget.org/packages/XTR.Identity.Desktop/0.1.0-rc.6) |
+| .NET 10 Blazor Server | [Blazor Server](dotnet-blazor-server/README.md) | [XTR.Identity.BlazorServer](https://www.nuget.org/packages/XTR.Identity.BlazorServer/0.1.0-rc.6) |
+| .NET 10 Blazor WebAssembly | [WebAssembly](dotnet-blazor-webassembly/README.md) | [XTR.Identity.BlazorWebAssembly](https://www.nuget.org/packages/XTR.Identity.BlazorWebAssembly/0.1.0-rc.6) |
 
-The .NET SDKs use [XTR.Identity.Core](https://www.nuget.org/packages/XTR.Identity.Core/0.1.0-rc.6) for public API contracts and authenticated HTTP access. Source consumers use project references; package consumers install their platform package and its transitive core dependency. Version 0.1.0-rc.6 supports MCS combined consent and XTR Authentication-only, selected at startup. All four SDKs passed live MCS sign-in, profile/organization reads, and renewal on November 24, 2026; see the scoped acceptance results in [dual-provider validation](docs/dual-provider-validation.md). Package feeds are not published by this repository's build.
+The .NET platform packages include [XTR.Identity.Core](https://www.nuget.org/packages/XTR.Identity.Core/0.1.0-rc.6) as a dependency. Python requires 3.11+; the .NET packages target .NET 10. Desktop examples target Windows.
 
-The published prerelease versions are NuGet `0.1.0-rc.6` and Python `0.1.0rc6`. See [combined .NET setup](docs/combined-consent-dotnet.md), [combined Python setup](python-desktop/README.md). The required provider rollout and combined-consent live acceptance are complete for the documented flows. RC6 packages passed automated validation; live evidence was collected on the preceding combined candidates.
+## Install
 
-See [dual-provider setup](docs/dual-provider.md) for current configuration and sample instructions. The [release candidate guide](docs/release-candidate.md) documents installation, acceptance limits, and the [successful publication run](https://github.com/XTR-Value-Services/XTR-Identity-SDK/actions/runs/45956173004).
-
-## Install RC6
-
-Choose the package for your application. Run the .NET command in its project directory; Core is installed automatically as a dependency.
+RC6 is available as a prerelease. Choose the command for your application; run a .NET command in its project directory.
 
 ```powershell
 dotnet add package XTR.Identity.Desktop --version 0.1.0-rc.6
@@ -29,36 +22,30 @@ dotnet add package XTR.Identity.BlazorWebAssembly --version 0.1.0-rc.6
 python -m pip install xtr-identity==0.1.0rc6
 ```
 
-These are prerelease versions, so use the explicit version shown. The .NET SDKs target .NET 10; Python requires 3.11+. Follow your platform's quickstart above for startup configuration and sample usage.
+Use the explicit version to select this prerelease. See [release notes](docs/release-notes.md) for supported features and limitations, or the [migration guide](docs/xtr-identity-migration.md) if you used the earlier package names.
 
 ## Before connecting
 
-Obtain an approved public client ID, callback registration, requested scopes, refresh approval, and customer organization grants from MCS/XTR. The SDK cannot create provider registrations or approve access. Defaults request `openid profile offline_access auth.profile.read auth.organizations.read` for `urn:xtr:authentication-api`. Both brands use that resource name and `MCS-Organization-Id` header.
+Obtain a public client ID, approved callbacks, resource permissions, scopes, and organization grants from your provider administrator. See [application registration](docs/application-registration.md) for the information to supply. Package installation does not provision access.
 
-Native registrations use IP-loopback callbacks and the system browser. Browser registrations use exact HTTPS callbacks and approved CORS origins. No client secret belongs in a desktop or browser application.
+Configure the provider and client ID at startup, then follow your platform's quickstart. The [provider guide](docs/dual-provider.md) includes endpoint presets and sample startup commands. Native apps use the system browser and IP-loopback callbacks; web apps require registered HTTPS callbacks. WebAssembly also requires approved browser origins for each API it calls.
 
-Provider changes accompanying this release must be deployed before refresh, native production callbacks, and direct browser requests are available. See [provider rollout](docs/provider-rollout.md). XTR provider rollout and live SDK acceptance are complete for the tested flows. MCS provider rollout and core live SDK acceptance are also complete for the documented flows. Revocation retests were intentionally skipped using accepted XTR coverage; local logout was not rerun on MCS.
+Defaults request `openid profile offline_access auth.profile.read auth.organizations.read` for `urn:xtr:authentication-api`. Both providers use that resource identifier and the `MCS-Organization-Id` header. No client secret belongs in these public-client applications.
 
-## Behavior
+## Connection behavior
 
-- Five-minute access tokens; rotating refresh tokens stop at the original 24-hour connection expiry.
-- A rejected or uncertain refresh requires a new interactive connection. An explicit pre-redemption `invalid_target` preserves access to unaffected APIs. SDKs never silently replay application writes.
-- Desktop tokens are memory-only. Server tokens remain server-side. WASM tokens are held in per-tab session storage.
-- Local sign-out clears the app's session. Disconnect additionally revokes the remote connection; failure is reported.
-- Profile/organization helpers and optional scoped directory/access/application/entitlement reads are included. Product-specific clients, such as Valuation calculation wrappers, are not.
-- One application connection can cover multiple startup-configured resources with combined consent. Each access token targets one API; the SDK selects the matching token and configured destination. Identity and organization helpers use the configured Authentication API.
+- Access tokens expire after five minutes. Rotating refresh tokens renew access within the connection's fixed 24-hour maximum lifetime.
+- Desktop tokens stay in memory; Server tokens stay in its session store; WebAssembly uses per-tab session storage and Web Locks.
+- A rejected or uncertain refresh requires a new sign-in. Ordinary API permission errors do not trigger refresh or automatic replay of writes.
+- Local sign-out clears the application's session. Disconnect requests remote revocation and reports failures. Neither signs the user out of the provider's browser session.
+- Organization-bound API calls require an explicit organization ID. Current permissions and organization access determine which calls are authorized.
+- One MCS connection can cover multiple configured resources with combined consent. Each API receives its own resource-specific access token. See [combined .NET connections](docs/combined-consent-dotnet.md) and the [Python example](python-desktop/README.md).
+- Authentication API helpers and destination-restricted HTTP access are included. A typed Valuation client is not included.
 
-## Build and distribution
+## Source and examples
 
-For local source builds, run `dotnet pack XTR.Identity.slnx -c Release -p:PackageVersion=0.1.0-rc.6 -o artifacts/releases/0.1.0-rc.6/packages`. Run the verification commands in [validation](docs/validation.md). For source installation, reference the SDK project or install `./python-desktop`. To evaluate a local build instead of the public packages, add its package output as a local feed, for example:
+The repository includes Tkinter, WinForms, Blazor Server, and standalone WebAssembly examples. Each requires your own approved client ID. For .NET source consumption, reference the SDK project; for Python, run `python -m pip install ./python-desktop` from the repository root.
 
-```powershell
-dotnet nuget add source C:/Repos/XTR-Identity-SDK/artifacts/releases/0.1.0-rc.6/packages --name XtrIdentityRC6
-dotnet add package XTR.Identity.BlazorServer --version 0.1.0-rc.6
-```
-
-Python build and local installation commands are in its quickstart. Local builds do not publish packages. See the release guide for the exact published source revision; provider registrations and organization grants remain prerequisites for sign-in.
+See [building and testing from source](docs/build-and-test.md) for local build commands and synthetic protocol tests.
 
 Source is MIT licensed. See [LICENSE](LICENSE) and [third-party dependencies](THIRD-PARTY-NOTICES.md).
-
-Maintainers: see [publishing setup](docs/publishing.md) for GitHub Actions validation and opt-in NuGet/PyPI Trusted Publishing.

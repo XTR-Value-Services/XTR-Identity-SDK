@@ -1,6 +1,6 @@
 # Blazor Server
 
-**Published prerelease:** [XTR.Identity.BlazorServer 0.1.0-rc.6](https://www.nuget.org/packages/XTR.Identity.BlazorServer/0.1.0-rc.6). Select MCS or XTR at startup. MCS combined-consent and XTR Authentication-only live acceptance are recorded in the release guide. See [combined connection setup](../docs/combined-consent-dotnet.md) and [provider selection](../docs/dual-provider.md).
+**Published prerelease:** [XTR.Identity.BlazorServer 0.1.0-rc.6](https://www.nuget.org/packages/XTR.Identity.BlazorServer/0.1.0-rc.6). Select MCS or XTR at startup. MCS supports combined Authentication/Valuation connections; XTR supports Authentication only. See [combined connection setup](../docs/combined-consent-dotnet.md) and [provider selection](../docs/dual-provider.md).
 
 Install `XTR.Identity.BlazorServer` from your package feed (or use a project reference to `src/XTR.Identity.BlazorServer`). Target .NET 10.
 
@@ -45,4 +45,4 @@ The sample reads an assigned public client ID from configuration and contains no
 
 ## Combined Authentication and Valuation consent
 
-The combined-consent source candidate adds `XtrIdentityOptions.AdditionalResources`. Configure each additional API's `Resource`, HTTPS `ApiBaseAddress`, and `Scopes` at startup. One login approves all requested resources and uses one rotating refresh connection with separate API tokens. Existing single-resource setup remains supported. Combined setup requires approved `offline_access` and the matching backend/issuer rollout. See [combined .NET setup and API clients](../docs/combined-consent-dotnet.md). XTR has no deployed Valuation API; combined Authentication/Valuation testing uses MCS.
+Use `XtrIdentityOptions.AdditionalResources` to configure each additional API's `Resource`, HTTPS `ApiBaseAddress`, and `Scopes` at startup. One login approves all requested resources and uses one connection with separate API tokens. Request refresh approval and the required resource permissions when registering the application. See [combined .NET setup](../docs/combined-consent-dotnet.md) and [application registration](../docs/application-registration.md). Valuation access is available through MCS; XTR supports Authentication only.

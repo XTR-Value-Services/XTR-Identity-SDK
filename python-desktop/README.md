@@ -1,18 +1,18 @@
 # Python desktop SDK
 
-**Published prerelease:** [xtr-identity 0.1.0rc6](https://pypi.org/project/xtr-identity/0.1.0rc6/). Select MCS or XTR at startup. MCS combined-consent services and live two-API acceptance are verified; XTR remains Authentication-only. RC6 includes the authorization-code exchange compatibility fix for OpenIddict. See [provider selection and sample setup](../docs/dual-provider.md).
+**Published prerelease:** [xtr-identity 0.1.0rc6](https://pypi.org/project/xtr-identity/0.1.0rc6/). Select MCS or XTR at startup. MCS supports combined Authentication/Valuation connections; XTR supports Authentication only. See [provider selection and sample setup](../docs/dual-provider.md).
 
 Windows-first Python 3.11+ OIDC client for MCS and XTR. Uses the system browser,
 authorization code + S256 PKCE, and a temporary HTTP listener on `127.0.0.1`.
 Authlib and its JOSE dependency joserfc validate signed ID tokens; Requests provides HTTPS transport. The browser,
 callback listener, randomness, hashing, and threading use Python's standard library.
-No XTR.Authentication dependency, client secret, or private provider code is included.
+No client secret is required.
 
 ## Install
 
 Install from PyPI: `python -m pip install xtr-identity==0.1.0rc6`.
 From this source folder: `python -m pip install .` (or `-e .` for development).
-For a local wheel: `python -m pip install ../artifacts/releases/0.1.0-rc.6/packages/xtr_identity-0.1.0rc6-py3-none-any.whl`.
+To build a local wheel, see [building from source](../docs/build-and-test.md).
 The explicit version selects the published RC6 prerelease. PyPI provides both a wheel and a source distribution.
 
 ```python
@@ -31,7 +31,7 @@ Select `Provider.MCS` or `Provider.XTR` once at startup. Independent client obje
 provide independent connections. Optional `authority` and `api_base_address` must
 be absolute HTTPS URLs ending in `/`; use them for approved test environments.
 A connection may request multiple configured resources in one browser consent.
-The issuer and backend must support combined consent before using this option.
+Combined Authentication/Valuation access is available through MCS.
 Access tokens remain restricted to one API; the SDK shares and serializes one
 rotating refresh credential for the connection. Additional resources require
 approved `offline_access`; they never trigger an independent browser login.
@@ -64,18 +64,16 @@ with IdentityClient(options) as connection:
 `get_access_token(resource=...)` and `request(..., resource=...)` accept only resources
 configured at startup. `for_resource(resource)` supplies a fixed-resource HTTP view;
 it does not own a separate session. Directory helpers select the Authentication API
-even when another configured resource is primary. Valuation production is MCS-only.
+even when another configured resource is primary. Valuation access is MCS-only.
 Tokens are never sent to other origins or through HTTP redirects.
 
 Register a **native/public** client with an IP-loopback callback
-`http://127.0.0.1/callback` (or a registered explicit port) and native-client port
+`http://127.0.0.1/callback` and native-client port
 variation enabled by the provider. The SDK binds an available port before opening
 the browser. Registration, scopes, organization grants, and customer permissions
 are administered by the provider; installing a package cannot create them.
-The refresh/native-client provider update must be deployed before this flow works
-against an older HTTPS-only, no-refresh registration.
-The provider registration uses `ApplicationType="native"`, `AllowRefreshTokens=true`,
-and an approved `offline_access` scope for the default renewable session.
+Request native-loopback and refresh approval, including `offline_access`, for the
+default renewable session. See [application registration](../docs/application-registration.md).
 
 ## Sessions and API methods
 
@@ -114,7 +112,7 @@ URLs, callback query strings, raw tokens, or the Requests response body.
 
 ## Example and checks
 
-Set `XTR_IDENTITY_CLIENT_ID`, optionally `XTR_IDENTITY_PROVIDER=XTR`, then run
+Set both `XTR_IDENTITY_CLIENT_ID` and `XTR_IDENTITY_PROVIDER` (`MCS` or `XTR`), then run
 `python examples/tkinter_app.py`. Tkinter is included with the standard Windows
 Python installer. The example keeps network work off the UI thread.
 
@@ -125,5 +123,4 @@ python -m build
 ```
 
 Tests use generated signing keys, fake provider HTTP transport, and real local
-loopback callbacks; they do not log into production. Package installation and live
-provider consent require separate verification. Source is MIT licensed.
+loopback callbacks; they require no real account credentials. Source is MIT licensed.
