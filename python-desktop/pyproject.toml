@@ -12,6 +12,12 @@ license = "MIT"
 license-files = ["LICENSE"]
 dependencies = ["Authlib>=1.9.10,<2", "requests>=2.34.2,<3", "joserfc>=1.8.0,<2"]
 
+[project.urls]
+Homepage = "https://github.com/XTR-Value-Services/Customer-Authentication-SDK"
+Documentation = "https://github.com/XTR-Value-Services/Customer-Authentication-SDK/blob/main/python-desktop/README.md"
+Source = "https://github.com/XTR-Value-Services/Customer-Authentication-SDK"
+Issues = "https://github.com/XTR-Value-Services/Customer-Authentication-SDK/issues"
+
 [tool.setuptools.packages.find]
 where = ["src"]
 

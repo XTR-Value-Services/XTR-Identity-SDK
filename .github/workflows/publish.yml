@@ -1,0 +1,119 @@
+name: Validate and publish SDKs
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish the validated packages to both public registries
+        type: boolean
+        default: false
+      version:
+        description: Confirm the NuGet version in Directory.Build.props (required to publish)
+        type: string
+        default: ''
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sdk-release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check publication request
+        shell: pwsh
+        env:
+          PUBLISH_REQUESTED: ${{ inputs.publish }}
+          EXPECTED_VERSION: ${{ inputs.version }}
+        run: |
+          if ($env:PUBLISH_REQUESTED -eq 'true') {
+            if ('${{ github.ref }}' -ne 'refs/heads/main') { throw 'Publish only from main.' }
+            [xml]$Properties = Get-Content Directory.Build.props
+            if ($env:EXPECTED_VERSION -cne $Properties.Project.PropertyGroup.Version) {
+              throw 'The confirmed version must match Directory.Build.props.'
+            }
+          }
+      - name: Build and validate distributions
+        shell: pwsh
+        run: ./scripts/validate-release.ps1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sdk-packages
+          path: artifacts/packages/*
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: package-inspection
+          path: artifacts/package-inspection.json
+          if-no-files-found: error
+
+  nuget:
+    if: github.event_name == 'workflow_dispatch' && inputs.publish && github.ref == 'refs/heads/main'
+    needs: validate
+    runs-on: ubuntu-latest
+    environment: nuget
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - uses: actions/download-artifact@v4
+        with:
+          name: sdk-packages
+          path: packages
+      - uses: NuGet/login@v1
+        id: login
+        with:
+          user: ${{ vars.NUGET_USER }}
+      - name: Publish Core followed by the platform packages
+        shell: pwsh
+        env:
+          NUGET_API_KEY: ${{ steps.login.outputs.NUGET_API_KEY }}
+        run: |
+          $Packages = @(Get-ChildItem packages/*.nupkg | Sort-Object @{ Expression = { if ($_.Name -like 'Customer.Authentication.Core.*') { 0 } else { 1 } } }, Name)
+          if ($Packages.Count -ne 4) { throw 'Expected four NuGet packages.' }
+          foreach ($Package in $Packages) {
+            dotnet nuget push $Package.FullName --api-key $env:NUGET_API_KEY --source https://api.nuget.org/v3/index.json --skip-duplicate
+            if ($LASTEXITCODE -ne 0) { throw "NuGet upload failed: $($Package.Name)" }
+          }
+
+  pypi:
+    if: github.event_name == 'workflow_dispatch' && inputs.publish && github.ref == 'refs/heads/main'
+    needs: validate
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: sdk-packages
+          path: packages
+      - name: Select Python distributions
+        run: |
+          mkdir dist
+          cp packages/*.whl packages/*.tar.gz dist/
+          test "$(find dist -type f | wc -l)" -eq 2
+      - uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          packages-dir: dist/

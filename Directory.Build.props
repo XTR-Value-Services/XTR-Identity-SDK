@@ -6,6 +6,9 @@
     <Version>0.1.0-rc.5</Version>
     <Authors>Customer Authentication SDK contributors</Authors>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <RepositoryUrl>https://github.com/XTR-Value-Services/Customer-Authentication-SDK</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageProjectUrl>https://github.com/XTR-Value-Services/Customer-Authentication-SDK</PackageProjectUrl>
     <Deterministic>true</Deterministic>
   </PropertyGroup>
 </Project>

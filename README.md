@@ -45,3 +45,5 @@ dotnet add package Customer.Authentication.BlazorServer --version 0.1.0-rc.5
 Python build and local installation commands are in its quickstart. Feed publication, registry ownership, production registrations, and live customer sign-in are separate release actions.
 
 Source is MIT licensed. See [LICENSE](LICENSE) and [third-party dependencies](THIRD-PARTY-NOTICES.md).
+
+Maintainers: see [publishing setup](docs/publishing.md) for GitHub Actions validation and opt-in NuGet/PyPI Trusted Publishing.
