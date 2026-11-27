@@ -1,13 +1,13 @@
 using System.Text.Json;
-using Customer.Authentication;
+using XTR.Identity;
 
-namespace Customer.Authentication.Examples
+namespace XTR.Identity.Examples
 {
     public static class CombinedSample
     {
         public const string ValuationResource = "urn:xtr:valuation-api";
 
-        public static void Configure(CustomerAuthenticationOptions options, string? enableValuation)
+        public static void Configure(XtrIdentityOptions options, string? enableValuation)
         {
             if (string.IsNullOrWhiteSpace(enableValuation))
             {
@@ -21,11 +21,11 @@ namespace Customer.Authentication.Examples
             {
                 return;
             }
-            if (options.Provider != CustomerProvider.MCS)
+            if (options.Provider != IdentityProvider.MCS)
             {
                 throw new ArgumentException("XTR supports Authentication only. Use MCS for the combined Valuation sample.");
             }
-            options.AdditionalResources.Add(new CustomerResourceOptions
+            options.AdditionalResources.Add(new IdentityResourceOptions
             {
                 Resource = ValuationResource,
                 ApiBaseAddress = new Uri("https://moorecostestimator.com/"),
@@ -33,26 +33,26 @@ namespace Customer.Authentication.Examples
             });
         }
 
-        public static async Task<CustomerOrganization[]> LoadOrganizationsAsync(CustomerApiClient api, CancellationToken cancellationToken = default)
+        public static async Task<IdentityOrganization[]> LoadOrganizationsAsync(IdentityApiClient api, CancellationToken cancellationToken = default)
         {
-            List<CustomerOrganization> Organizations = new List<CustomerOrganization>();
+            List<IdentityOrganization> Organizations = new List<IdentityOrganization>();
             HashSet<string> Cursors = new HashSet<string>(StringComparer.Ordinal);
             string? Cursor = null;
             do
             {
-                CustomerPage<CustomerOrganization> Page = await api.GetOrganizationsAsync(Cursor, cancellationToken);
+                IdentityPage<IdentityOrganization> Page = await api.GetOrganizationsAsync(Cursor, cancellationToken);
                 Organizations.AddRange(Page.Items);
                 Cursor = Page.NextCursor;
                 if (Cursor is not null && !Cursors.Add(Cursor))
                 {
-                    throw new CustomerAuthenticationException("invalid_page", "The organization list returned a repeated page.");
+                    throw new XtrIdentityException("invalid_page", "The organization list returned a repeated page.");
                 }
             }
             while (Cursor is not null);
             return Organizations.ToArray();
         }
 
-        public static async Task<string> ReadValuationAsync(CustomerApiClient api, Guid organizationId, CancellationToken cancellationToken = default)
+        public static async Task<string> ReadValuationAsync(IdentityApiClient api, Guid organizationId, CancellationToken cancellationToken = default)
         {
             if (organizationId == Guid.Empty)
             {
@@ -79,14 +79,14 @@ namespace Customer.Authentication.Examples
                 using JsonDocument Rates = await ReadJsonAsync(api, "api/Rates/" + Kind + "/" + ModelId.ToString("D"), organizationId, cancellationToken);
                 if (Property(Rates.RootElement, "SeriesID").GetGuid() != ModelId)
                 {
-                    throw new CustomerAuthenticationException("invalid_response", "The API returned rates for a different model.");
+                    throw new XtrIdentityException("invalid_response", "The API returned rates for a different model.");
                 }
                 Results.Add($"{Kind} rates: HTTP 200; model identity verified.");
             }
             return string.Join(Environment.NewLine, Results);
         }
 
-        private static async Task<JsonDocument> ReadJsonAsync(CustomerApiClient api, string path, Guid organizationId, CancellationToken cancellationToken)
+        private static async Task<JsonDocument> ReadJsonAsync(IdentityApiClient api, string path, Guid organizationId, CancellationToken cancellationToken)
         {
             using HttpRequestMessage Request = new HttpRequestMessage(HttpMethod.Get, path);
             using HttpResponseMessage Response = await api.SendAsync(Request, organizationId, cancellationToken);
@@ -104,7 +104,7 @@ namespace Customer.Authentication.Examples
                     return Property.Value;
                 }
             }
-            throw new CustomerAuthenticationException("invalid_response", "The API response omitted an expected field: " + name);
+            throw new XtrIdentityException("invalid_response", "The API response omitted an expected field: " + name);
         }
     }
 }

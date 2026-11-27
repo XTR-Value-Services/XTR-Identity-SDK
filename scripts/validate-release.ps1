@@ -25,21 +25,22 @@ try
         Invoke-Checked npm @('test')
         foreach ($Provider in @('MCS', 'XTR'))
         {
-            $env:CUSTOMER_AUTH_PROVIDER = $Provider
+            $env:XTR_IDENTITY_PROVIDER = $Provider
             Invoke-Checked node @('tests/browser-checks.mjs')
         }
         Invoke-Checked node @('tests/combined-browser-checks.mjs')
     }
     finally
     {
-        Remove-Item Env:CUSTOMER_AUTH_PROVIDER -ErrorAction SilentlyContinue
+        Remove-Item Env:XTR_IDENTITY_PROVIDER -ErrorAction SilentlyContinue
         Pop-Location
     }
 
-    Invoke-Checked dotnet @('build', 'Customer.Authentication.slnx', '-c', 'Release', '-m:1', '--disable-build-servers')
-    Invoke-Checked dotnet @('run', '--project', 'tests/Customer.Authentication.Checks', '-c', 'Release', '--no-build')
-    Invoke-Checked dotnet @('run', '--project', 'dotnet-desktop/tests/Customer.Authentication.Desktop.Checks', '-c', 'Release', '--no-build')
+    Invoke-Checked dotnet @('build', 'XTR.Identity.slnx', '-c', 'Release', '-m:1', '--disable-build-servers')
+    Invoke-Checked dotnet @('run', '--project', 'tests/XTR.Identity.Checks', '-c', 'Release', '--no-build')
+    Invoke-Checked dotnet @('run', '--project', 'dotnet-desktop/tests/XTR.Identity.Desktop.Checks', '-c', 'Release', '--no-build')
     & ./scripts/build.ps1
+    Invoke-Checked python @('scripts/check-clean-consumers.py')
     & ./scripts/check-sample-errors.ps1 -PackageDirectory (Join-Path $SdkRoot 'artifacts/packages') -Version $Version
     Invoke-Checked python @('-m', 'build', 'python-desktop', '--outdir', 'artifacts/packages')
     $Distributions = @(Get-ChildItem artifacts/packages | Where-Object { $_.Name -like '*.whl' -or $_.Name -like '*.tar.gz' })

@@ -1,6 +1,6 @@
 # Python desktop SDK
 
-**Combined-consent local candidate:** 0.1.0rc5. Select MCS or XTR at startup. MCS combined-consent services and live two-API acceptance are verified; XTR remains Authentication-only. This candidate fixes authorization-code exchange compatibility with OpenIddict. See [provider selection and sample setup](../docs/dual-provider.md).
+**Combined-consent local candidate:** 0.1.0rc6. Select MCS or XTR at startup. MCS combined-consent services and live two-API acceptance are verified; XTR remains Authentication-only. This candidate fixes authorization-code exchange compatibility with OpenIddict. See [provider selection and sample setup](../docs/dual-provider.md).
 
 Windows-first Python 3.11+ OIDC client for MCS and XTR. Uses the system browser,
 authorization code + S256 PKCE, and a temporary HTTP listener on `127.0.0.1`.
@@ -10,15 +10,15 @@ No XTR.Authentication dependency, client secret, or private provider code is inc
 
 ## Install
 
-After publication: `python -m pip install customer-authentication-desktop`.
+After publication: `python -m pip install xtr-identity`.
 From this source folder: `python -m pip install .` (or `-e .` for development).
-For a local wheel: `python -m pip install ../artifacts/releases/0.1.0-rc.5/packages/customer_authentication_desktop-0.1.0rc5-py3-none-any.whl`.
-These instructions do not imply that version 0.1.0rc5 is already published.
+For a local wheel: `python -m pip install ../artifacts/releases/0.1.0-rc.6/packages/xtr_identity-0.1.0rc6-py3-none-any.whl`.
+These instructions do not imply that version 0.1.0rc6 is already published.
 
 ```python
-from customer_authentication import CustomerClient, Options, Provider
+from xtr_identity import IdentityClient, Options, Provider
 
-with CustomerClient(Options(Provider.XTR, "your-approved-public-client-id")) as client:
+with IdentityClient(Options(Provider.XTR, "your-approved-public-client-id")) as client:
     session = client.login()
     print(session.claims.get("name", "Customer"))
     print(client.me())
@@ -42,7 +42,7 @@ connection, `Session.scopes` describes the consent envelope while
 `Session.access_scopes` describes the current primary API token's effective grant.
 
 ```python
-from customer_authentication import ResourceOptions
+from xtr_identity import ResourceOptions
 
 options = Options(
     Provider.MCS, "your-approved-public-client-id",
@@ -50,7 +50,7 @@ options = Options(
         "urn:xtr:valuation-api", "https://moorecostestimator.com/",
         ("valuation.plugins.read", "valuation.models.read")),),
 )
-with CustomerClient(options) as connection:
+with IdentityClient(options) as connection:
     connection.login()  # One combined consent for both resources.
     print(connection.me())
     organization = connection.organizations()["items"][0]["organizationId"]
@@ -114,7 +114,7 @@ URLs, callback query strings, raw tokens, or the Requests response body.
 
 ## Example and checks
 
-Set `CUSTOMER_AUTH_CLIENT_ID`, optionally `CUSTOMER_AUTH_PROVIDER=XTR`, then run
+Set `XTR_IDENTITY_CLIENT_ID`, optionally `XTR_IDENTITY_PROVIDER=XTR`, then run
 `python examples/tkinter_app.py`. Tkinter is included with the standard Windows
 Python installer. The example keeps network work off the UI thread.
 

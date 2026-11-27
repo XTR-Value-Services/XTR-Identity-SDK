@@ -1,6 +1,6 @@
 using System.Net;
 using System.Reflection;
-using Customer.Authentication;
+using XTR.Identity;
 
 namespace ErrorMessageChecks
 {
@@ -22,11 +22,11 @@ namespace ErrorMessageChecks
             Console.WriteLine($"PASS {Checks} actual compiled sample error/success checks; no external requests.");
         }
 
-        private static CustomerAuthenticationOptions CreateOptions()
+        private static XtrIdentityOptions CreateOptions()
         {
-            return new CustomerAuthenticationOptions
+            return new XtrIdentityOptions
             {
-                Provider = CustomerProvider.XTR,
+                Provider = IdentityProvider.XTR,
                 ClientId = "error-fixture",
                 ApiBaseAddress = new Uri("https://api.example.test/")
             };
@@ -35,7 +35,7 @@ namespace ErrorMessageChecks
         private static async Task RunComponentAsync(Type componentType, string methodName, string scenario)
         {
             using HttpClient Http = new HttpClient(new FixtureHandler(scenario));
-            CustomerApiClient Api = new CustomerApiClient(Http, CreateOptions(), new FixtureTokens());
+            IdentityApiClient Api = new IdentityApiClient(Http, CreateOptions(), new FixtureTokens());
             object Component = Activator.CreateInstance(componentType)!;
             componentType.GetProperty("Api", BindingFlags.Instance | BindingFlags.NonPublic)!.SetValue(Component, Api);
             Task Operation = (Task)componentType.GetMethod(methodName, BindingFlags.Instance | BindingFlags.NonPublic)!.Invoke(Component, null)!;
@@ -48,10 +48,10 @@ namespace ErrorMessageChecks
         {
             using WinFormsSample.ConnectionForm Form = new WinFormsSample.ConnectionForm(CreateOptions());
             using HttpClient Http = new HttpClient(new FixtureHandler(scenario));
-            CustomerApiClient Api = new CustomerApiClient(Http, CreateOptions(), new FixtureTokens());
+            IdentityApiClient Api = new IdentityApiClient(Http, CreateOptions(), new FixtureTokens());
             Func<CancellationToken, Task> Action = async Cancellation =>
             {
-                CustomerProfile Profile = await Api.GetMeAsync(Cancellation);
+                IdentityProfile Profile = await Api.GetMeAsync(Cancellation);
                 GetStatus(Form).Text = Profile.DisplayName;
             };
             InvokeDesktopAction(Form, Action);
@@ -116,7 +116,7 @@ namespace ErrorMessageChecks
         }
     }
 
-    internal sealed class FixtureTokens : ICustomerTokenProvider
+    internal sealed class FixtureTokens : IIdentityTokenProvider
     {
         public Task<string> GetAccessTokenAsync(CancellationToken cancellationToken = default)
         {

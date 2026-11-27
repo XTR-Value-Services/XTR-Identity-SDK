@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType><IsPackable>false</IsPackable></PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../shared/XTR.Identity.Core/XTR.Identity.Core.csproj" />
+    <ProjectReference Include="../../dotnet-blazor-server/src/XTR.Identity.BlazorServer/XTR.Identity.BlazorServer.csproj" />
+    <PackageReference Include="Microsoft.AspNetCore.TestHost" Version="10.0.12" />
+  </ItemGroup>
+</Project>

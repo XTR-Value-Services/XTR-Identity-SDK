@@ -9,12 +9,12 @@ The application requests the union of its configured scopes in one authorization
 Keep Authentication as the primary resource with its default scopes; add Valuation:
 
 ```csharp
-CustomerAuthenticationOptions Options = new CustomerAuthenticationOptions
+XtrIdentityOptions Options = new XtrIdentityOptions
 {
-    Provider = CustomerProvider.MCS,
+    Provider = IdentityProvider.MCS,
     ClientId = "your-assigned-public-client-id"
 };
-Options.AdditionalResources.Add(new CustomerResourceOptions
+Options.AdditionalResources.Add(new IdentityResourceOptions
 {
     Resource = "urn:xtr:valuation-api",
     ApiBaseAddress = new Uri("https://moorecostestimator.com/"),
@@ -23,7 +23,7 @@ Options.AdditionalResources.Add(new CustomerResourceOptions
 Options.Validate();
 ```
 
-For Blazor Server, put the same `AdditionalResources.Add(...)` inside `AddCustomerAuthentication(Options => { ... })`. For standalone WebAssembly use `AddCustomerWebAssemblyAuthentication(Options => { ... })`. Their existing packaged account UI and routing hookup remain unchanged. Desktop uses `new DesktopAuthenticationClient(Options)` and calls `LoginAsync()` once.
+For Blazor Server, put the same `AdditionalResources.Add(...)` inside `AddXtrIdentity(Options => { ... })`. For standalone WebAssembly use `AddXtrIdentity(Options => { ... })`. Their existing packaged account UI and routing hookup remain unchanged. Desktop uses `new DesktopAuthenticationClient(Options)` and calls `LoginAsync()` once.
 
 Combined connections require `offline_access` in the primary scopes plus explicitly approved refresh capability in the client registration. Each resource needs its requested API scopes approved on the client and the applicable organization grants. Registration defines allowed permissions; it does not automatically consent to every registered scope. Startup rejects unknown/duplicate resources, mismatched scopes and unsafe API destinations.
 
@@ -32,21 +32,21 @@ Combined connections require `offline_access` in the primary scopes plus explici
 Use one authentication session for both API clients:
 
 ```csharp
-using HttpClient Http = CustomerApiClient.CreateHttpClient();
+using HttpClient Http = IdentityApiClient.CreateHttpClient();
 using DesktopAuthenticationClient Connection = new DesktopAuthenticationClient(Options);
 await Connection.LoginAsync();
-CustomerApiClient Authentication = new CustomerApiClient(Http, Options, Connection);
-CustomerApiClient Valuation = new CustomerApiClient(Http, Options, Connection, "urn:xtr:valuation-api");
-CustomerProfile Profile = await Authentication.GetMeAsync();
+IdentityApiClient Authentication = new IdentityApiClient(Http, Options, Connection);
+IdentityApiClient Valuation = new IdentityApiClient(Http, Options, Connection, "urn:xtr:valuation-api");
+IdentityProfile Profile = await Authentication.GetMeAsync();
 using HttpResponseMessage Response = await Valuation.SendAsync(
     new HttpRequestMessage(HttpMethod.Get, "api/Plugins/Names"),
     organizationId: ApprovedOrganizationId);
 Response.EnsureSuccessStatusCode();
 ```
 
-In Blazor Server, inject `CustomerServerConnection`, `CustomerAuthenticationOptions`, and `IHttpClientFactory`; create the Valuation `CustomerApiClient` using the SDK's `CustomerAuthenticationDefaults.Backchannel` named HTTP client. In WebAssembly inject `ICustomerTokenProvider`, `CustomerAuthenticationOptions`, and `CustomerBrowserHttpClient`; pass those to the resource-selecting constructor. Browser transport refuses redirects. The SDK keeps destinations bound to startup configuration and chooses the corresponding token automatically. Authentication identity/organization helpers always use the configured Authentication API even if another resource is primary.
+In Blazor Server, inject `IdentityServerConnection`, `XtrIdentityOptions`, and `IHttpClientFactory`; create the Valuation `IdentityApiClient` using the SDK's `XtrIdentityDefaults.Backchannel` named HTTP client. In WebAssembly inject `IIdentityTokenProvider`, `XtrIdentityOptions`, and `IdentityBrowserHttpClient`; pass those to the resource-selecting constructor. Browser transport refuses redirects. The SDK keeps destinations bound to startup configuration and chooses the corresponding token automatically. Authentication identity/organization helpers always use the configured Authentication API even if another resource is primary.
 
-For custom transports, `ICustomerResourceTokenProvider.GetAccessTokenAsync(resource, cancellationToken)` exposes resource-specific acquisition. The parameter must match a startup-configured resource. Do not forward tokens to arbitrary URLs. Prefer `CustomerApiClient` for destination enforcement. No typed Valuation client is included.
+For custom transports, `IIdentityResourceTokenProvider.GetAccessTokenAsync(resource, cancellationToken)` exposes resource-specific acquisition. The parameter must match a startup-configured resource. Do not forward tokens to arbitrary URLs. Prefer `IdentityApiClient` for destination enforcement. No typed Valuation client is included.
 
 ## Renewal and disconnection
 
@@ -62,9 +62,9 @@ Run the shared/server and desktop check executables, `npm test`, and both `node 
 
 ## Updated samples and local candidate
 
-Use NuGet `0.1.0-rc.5` from `artifacts/releases/0.1.0-rc.5/packages`. All three sample applications can read Authentication and Valuation using the same connection, without another sign-in for the second API. These are local candidates, not publicly published packages.
+Use NuGet `0.1.0-rc.6` from `artifacts/releases/0.1.0-rc.6/packages`. All three sample applications can read Authentication and Valuation using the same connection, without another sign-in for the second API. These are local candidates, not publicly published packages.
 
-For WinForms, set `CUSTOMER_AUTH_PROVIDER=MCS`, your assigned `CUSTOMER_AUTH_CLIENT_ID`, and `CUSTOMER_AUTH_ENABLE_VALUATION=true`. For Server, configure `CustomerAuthentication__Provider=MCS`, your assigned `CustomerAuthentication__ClientId`, and `CustomerAuthentication__EnableValuation=true`. For WASM, set the corresponding `Provider`, `ClientId`, and `EnableValuation` values under `CustomerAuthentication` in its startup JSON. The opt-in adds only `valuation.plugins.read` and `valuation.models.read` for the fixed public MCS Valuation API base.
+For WinForms, set `XTR_IDENTITY_PROVIDER=MCS`, your assigned `XTR_IDENTITY_CLIENT_ID`, and `XTR_IDENTITY_ENABLE_VALUATION=true`. For Server, configure `XtrIdentity__Provider=MCS`, your assigned `XtrIdentity__ClientId`, and `XtrIdentity__EnableValuation=true`. For WASM, set the corresponding `Provider`, `ClientId`, and `EnableValuation` values under `XtrIdentity` in its startup JSON. The opt-in adds only `valuation.plugins.read` and `valuation.models.read` for the fixed public MCS Valuation API base.
 
 Sign in once, read the profile, load organizations, explicitly select an organization, and run Valuation reads. Samples perform only GET requests and report empty model lists without guessing a model ID. The organization list follows pagination. The WinForms Sign in action reuses a valid local connection; clearing local state requires a new browser flow.
 
@@ -72,4 +72,4 @@ For XTR, leave Valuation disabled and use an XTR registration. The samples rejec
 
 Browser prerequisites are separate from token acquisition: approve the exact WASM origin on the registration, and ensure **both** APIs accept its authenticated CORS preflights. Valuation must allow the approved origin and `Authorization`/`MCS-Organization-Id` headers on appropriate customer endpoints without wildcard origins or browser cookies. The MCS Valuation CORS update was deployed and verified on November 25, 2026. It reads exact approved origins from enabled, synchronized public web registrations with Valuation access. Live HTTP and browser transport checks passed; MCS WASM combined sign-in, reads, reload, renewal, and duplicate-tab isolation passed live acceptance. Server and desktop calls do not need browser CORS.
 
-Revision 3 makes `CustomerBrowserHttpClient` available to external consumers and fixes a redundant anonymous authentication-state notification that erased the sample's connect message. Real authenticated-session changes still update the UI. The compiled WASM consumer now verifies both single-resource XTR and two-resource MCS authorization starts. Controlled checks passed: 291 shared/Server, 67 desktop, 13 browser unit tests, 19 browser scenario groups, 26 sample checks, and clean package-only builds for all three platforms. XTR live sign-in/profile/organizations passed on all three; MCS desktop live two-API reads passed with one browser flow. The two MCS Blazor registrations are enabled and synchronized, and the WASM Valuation CORS prerequisite is verified. MCS Blazor Server and WASM live combined sign-in and two-API acceptance passed; both also passed natural-expiry renewal.
+Revision 3 makes `IdentityBrowserHttpClient` available to external consumers and fixes a redundant anonymous authentication-state notification that erased the sample's connect message. Real authenticated-session changes still update the UI. The compiled WASM consumer now verifies both single-resource XTR and two-resource MCS authorization starts. Controlled checks passed: 291 shared/Server, 67 desktop, 13 browser unit tests, 19 browser scenario groups, 26 sample checks, and clean package-only builds for all three platforms. XTR live sign-in/profile/organizations passed on all three; MCS desktop live two-API reads passed with one browser flow. The two MCS Blazor registrations are enabled and synchronized, and the WASM Valuation CORS prerequisite is verified. MCS Blazor Server and WASM live combined sign-in and two-API acceptance passed; both also passed natural-expiry renewal.

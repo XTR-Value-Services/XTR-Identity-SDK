@@ -1,14 +1,14 @@
 @page "/"
-@inject CustomerApiClient Api
-@using Customer.Authentication.Examples
-@inject CustomerAuthenticationOptions Options
-@inject CustomerServerConnection Connection
+@inject IdentityApiClient Api
+@using XTR.Identity.Examples
+@inject XtrIdentityOptions Options
+@inject IdentityServerConnection Connection
 @inject IHttpClientFactory Clients
 
-<PageTitle>Customer Authentication sample</PageTitle>
+<PageTitle>XTR Identity sample</PageTitle>
 <main>
-    <h1>Customer Authentication</h1>
-    <CustomerConnectionStatus />
+    <h1>XTR Identity</h1>
+    <IdentityConnectionStatus />
     <p>Sign in to connect an approved organization, then return here to read your profile.</p>
     <button disabled="@Busy" @onclick="LoadProfileAsync">Read profile</button>
     <button disabled="@Busy" @onclick="LoadOrganizationsAsync">Load organizations</button>
@@ -17,7 +17,7 @@
         <label>Organization
             <select disabled="@Busy" @bind="SelectedOrganization">
                 <option value="@Guid.Empty">Select an approved organization</option>
-                @foreach (CustomerOrganization Organization in Organizations)
+                @foreach (IdentityOrganization Organization in Organizations)
                 {
                     <option value="@Organization.OrganizationId">@Organization.OrganizationName</option>
                 }
@@ -31,7 +31,7 @@
 @code {
     private string Message = string.Empty;
 
-    private CustomerOrganization[] Organizations = Array.Empty<CustomerOrganization>();
+    private IdentityOrganization[] Organizations = Array.Empty<IdentityOrganization>();
     private Guid SelectedOrganization;
     private bool Busy;
 
@@ -39,7 +39,7 @@
     {
         await RunAsync(async () =>
         {
-            CustomerProfile Profile = await Api.GetMeAsync();
+            IdentityProfile Profile = await Api.GetMeAsync();
             Message = Profile.DisplayName ?? Profile.Subject;
         });
     }
@@ -58,8 +58,8 @@
     {
         await RunAsync(async () =>
         {
-            using HttpClient Http = Clients.CreateClient(CustomerAuthenticationDefaults.Backchannel);
-            CustomerApiClient Valuation = new CustomerApiClient(Http, Options, Connection, CombinedSample.ValuationResource);
+            using HttpClient Http = Clients.CreateClient(XtrIdentityDefaults.Backchannel);
+            IdentityApiClient Valuation = new IdentityApiClient(Http, Options, Connection, CombinedSample.ValuationResource);
             Message = await CombinedSample.ReadValuationAsync(Valuation, SelectedOrganization);
         });
     }
@@ -75,7 +75,7 @@
         {
             await action();
         }
-        catch (CustomerAuthenticationException Failure)
+        catch (XtrIdentityException Failure)
         {
             Message = Failure.Code == "reconnect_required" ? "Sign in using the customer connection link." : Failure.Message;
         }

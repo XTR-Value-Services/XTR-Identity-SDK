@@ -1,4 +1,4 @@
-<Router AppAssembly="typeof(App).Assembly" AdditionalAssemblies="new[] { typeof(CustomerAccount).Assembly }">
+<Router AppAssembly="typeof(App).Assembly" AdditionalAssemblies="new[] { typeof(IdentityAccount).Assembly }">
     <Found Context="RouteData">
         <AuthorizeRouteView RouteData="RouteData" DefaultLayout="typeof(MainLayout)" />
         <FocusOnNavigate RouteData="RouteData" Selector="h1" />

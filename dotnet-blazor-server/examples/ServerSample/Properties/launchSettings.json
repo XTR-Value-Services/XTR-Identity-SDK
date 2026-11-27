@@ -5,8 +5,8 @@
       "launchBrowser": false,
       "environmentVariables": {
         "ASPNETCORE_ENVIRONMENT": "Development",
-        "CustomerAuthentication__Provider": "XTR",
-        "CustomerAuthentication__ClientId": "xtr-sdk-blazor-server"
+        "XtrIdentity__Provider": "XTR",
+        "XtrIdentity__ClientId": "xtr-sdk-blazor-server"
       },
       "commandName": "Project"
     },
@@ -15,8 +15,8 @@
       "launchBrowser": false,
       "environmentVariables": {
         "ASPNETCORE_ENVIRONMENT": "Development",
-        "CustomerAuthentication__Provider": "MCS",
-        "CustomerAuthentication__ClientId": ""
+        "XtrIdentity__Provider": "MCS",
+        "XtrIdentity__ClientId": ""
       },
       "commandName": "Project"
     }

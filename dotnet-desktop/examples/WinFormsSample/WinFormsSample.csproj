@@ -6,7 +6,7 @@
     <IsPackable>false</IsPackable>
   </PropertyGroup>
   <ItemGroup>
-    <ProjectReference Include="../../Customer.Authentication.Desktop/Customer.Authentication.Desktop.csproj" />
+    <ProjectReference Include="../../XTR.Identity.Desktop/XTR.Identity.Desktop.csproj" />
   </ItemGroup>
   <ItemGroup>
     <Compile Include="../../../examples/Shared/CombinedSample.cs" Link="CombinedSample.cs" />

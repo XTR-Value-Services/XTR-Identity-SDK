@@ -1,6 +1,6 @@
-using Customer.Authentication;
-using Customer.Authentication.Desktop;
-using Customer.Authentication.Examples;
+using XTR.Identity;
+using XTR.Identity.Desktop;
+using XTR.Identity.Examples;
 
 namespace WinFormsSample
 {
@@ -10,24 +10,24 @@ namespace WinFormsSample
         private static void Main()
         {
             ApplicationConfiguration.Initialize();
-            string? ClientId = Environment.GetEnvironmentVariable("CUSTOMER_AUTH_CLIENT_ID");
+            string? ClientId = Environment.GetEnvironmentVariable("XTR_IDENTITY_CLIENT_ID");
             if (string.IsNullOrWhiteSpace(ClientId))
             {
-                MessageBox.Show("Set CUSTOMER_AUTH_CLIENT_ID to the public client ID approved by MCS or XTR.", "Startup configuration");
+                MessageBox.Show("Set XTR_IDENTITY_CLIENT_ID to the public client ID approved by MCS or XTR.", "Startup configuration");
                 return;
             }
-            if (!Enum.TryParse(Environment.GetEnvironmentVariable("CUSTOMER_AUTH_PROVIDER"), out CustomerProvider Provider)
-                || Provider is not (CustomerProvider.MCS or CustomerProvider.XTR))
+            if (!Enum.TryParse(Environment.GetEnvironmentVariable("XTR_IDENTITY_PROVIDER"), out IdentityProvider Provider)
+                || Provider is not (IdentityProvider.MCS or IdentityProvider.XTR))
             {
-                MessageBox.Show("Set CUSTOMER_AUTH_PROVIDER to MCS or XTR.", "Startup configuration");
+                MessageBox.Show("Set XTR_IDENTITY_PROVIDER to MCS or XTR.", "Startup configuration");
                 return;
             }
-            CustomerAuthenticationOptions Options = new CustomerAuthenticationOptions
+            XtrIdentityOptions Options = new XtrIdentityOptions
             {
                 Provider = Provider,
                 ClientId = ClientId
             };
-            CombinedSample.Configure(Options, Environment.GetEnvironmentVariable("CUSTOMER_AUTH_ENABLE_VALUATION"));
+            CombinedSample.Configure(Options, Environment.GetEnvironmentVariable("XTR_IDENTITY_ENABLE_VALUATION"));
             using ConnectionForm Window = new ConnectionForm(Options);
             Application.Run(Window);
         }
@@ -37,25 +37,25 @@ namespace WinFormsSample
     {
         private readonly DesktopAuthenticationClient Authentication;
         private readonly HttpClient Http;
-        private readonly CustomerApiClient Api;
+        private readonly IdentityApiClient Api;
         private readonly Label Status;
-        private readonly CustomerApiClient? Valuation;
+        private readonly IdentityApiClient? Valuation;
         private readonly ComboBox Organizations;
         private readonly FlowLayoutPanel Actions;
         private CancellationTokenSource? Pending;
         private bool CloseWhenIdle;
 
-        public ConnectionForm(CustomerAuthenticationOptions options)
+        public ConnectionForm(XtrIdentityOptions options)
         {
             Authentication = new DesktopAuthenticationClient(options);
-            Http = CustomerApiClient.CreateHttpClient();
-            Api = new CustomerApiClient(Http, options, Authentication);
+            Http = IdentityApiClient.CreateHttpClient();
+            Api = new IdentityApiClient(Http, options, Authentication);
             Text = options.Provider + " customer connection";
             Width = 720;
             Height = 450;
             Valuation = options.GetResources().Contains(CombinedSample.ValuationResource)
-                ? new CustomerApiClient(Http, options, Authentication, CombinedSample.ValuationResource) : null;
-            Organizations = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Width = 350, DisplayMember = nameof(CustomerOrganization.OrganizationName) };
+                ? new IdentityApiClient(Http, options, Authentication, CombinedSample.ValuationResource) : null;
+            Organizations = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Width = 350, DisplayMember = nameof(IdentityOrganization.OrganizationName) };
             Status = new Label { Text = "Sign in using your system browser.", AutoSize = false, Dock = DockStyle.Fill, Padding = new Padding(16) };
             Actions = new FlowLayoutPanel { Dock = DockStyle.Top, AutoSize = true, Padding = new Padding(12) };
             AddAction("Sign in", async Cancellation =>
@@ -69,12 +69,12 @@ namespace WinFormsSample
             });
             AddAction("Read profile", async Cancellation =>
             {
-                CustomerProfile Profile = await Api.GetMeAsync(Cancellation);
+                IdentityProfile Profile = await Api.GetMeAsync(Cancellation);
                 Status.Text = Profile.DisplayName ?? Profile.Subject;
             });
             AddAction("Organizations", async Cancellation =>
             {
-                CustomerOrganization[] Available = await CombinedSample.LoadOrganizationsAsync(Api, Cancellation);
+                IdentityOrganization[] Available = await CombinedSample.LoadOrganizationsAsync(Api, Cancellation);
                 Organizations.Items.Clear();
                 Organizations.Items.AddRange(Available);
                 Organizations.SelectedIndex = -1;
@@ -85,7 +85,7 @@ namespace WinFormsSample
                 Actions.Controls.Add(Organizations);
                 AddAction("Run Valuation reads", async Cancellation =>
                 {
-                    Guid OrganizationId = (Organizations.SelectedItem as CustomerOrganization)?.OrganizationId ?? Guid.Empty;
+                    Guid OrganizationId = (Organizations.SelectedItem as IdentityOrganization)?.OrganizationId ?? Guid.Empty;
                     Status.Text = await CombinedSample.ReadValuationAsync(Valuation, OrganizationId, Cancellation);
                 });
             }
@@ -138,7 +138,7 @@ namespace WinFormsSample
                 {
                     Status.Text = "Cancelled.";
                 }
-                catch (CustomerAuthenticationException Failure)
+                catch (XtrIdentityException Failure)
                 {
                     Status.Text = Failure.Message;
                 }

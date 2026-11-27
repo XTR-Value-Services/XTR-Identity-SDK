@@ -3,7 +3,7 @@
   <ItemGroup>
     <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly" Version="10.0.12" />
     <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.DevServer" Version="10.0.12" PrivateAssets="all" />
-    <ProjectReference Include="../../src/Customer.Authentication.BlazorWebAssembly/Customer.Authentication.BlazorWebAssembly.csproj" />
+    <ProjectReference Include="../../src/XTR.Identity.BlazorWebAssembly/XTR.Identity.BlazorWebAssembly.csproj" />
   </ItemGroup>
   <ItemGroup>
     <Compile Include="../../../examples/Shared/CombinedSample.cs" Link="CombinedSample.cs" />

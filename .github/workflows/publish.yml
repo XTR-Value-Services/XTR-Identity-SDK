@@ -89,7 +89,7 @@ jobs:
         env:
           NUGET_API_KEY: ${{ steps.login.outputs.NUGET_API_KEY }}
         run: |
-          $Packages = @(Get-ChildItem packages/*.nupkg | Sort-Object @{ Expression = { if ($_.Name -like 'Customer.Authentication.Core.*') { 0 } else { 1 } } }, Name)
+          $Packages = @(Get-ChildItem packages/*.nupkg | Sort-Object @{ Expression = { if ($_.Name -like 'XTR.Identity.Core.*') { 0 } else { 1 } } }, Name)
           if ($Packages.Count -ne 4) { throw 'Expected four NuGet packages.' }
           foreach ($Package in $Packages) {
             dotnet nuget push $Package.FullName --api-key $env:NUGET_API_KEY --source https://api.nuget.org/v3/index.json --skip-duplicate

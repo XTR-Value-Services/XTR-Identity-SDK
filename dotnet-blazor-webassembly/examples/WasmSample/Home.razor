@@ -1,14 +1,14 @@
 @page "/"
-@inject CustomerApiClient Api
-@using Customer.Authentication.Examples
-@inject CustomerAuthenticationOptions Options
-@using Customer.Authentication.BlazorWebAssembly
-@inject ICustomerTokenProvider Connection
-@inject CustomerBrowserHttpClient Http
+@inject IdentityApiClient Api
+@using XTR.Identity.Examples
+@inject XtrIdentityOptions Options
+@using XTR.Identity.BlazorWebAssembly
+@inject IIdentityTokenProvider Connection
+@inject IdentityBrowserHttpClient Http
 @using Microsoft.AspNetCore.Components.WebAssembly.Authentication
 
-<PageTitle>Customer Authentication sample</PageTitle>
-<h1>Customer Authentication</h1>
+<PageTitle>XTR Identity sample</PageTitle>
+<h1>XTR Identity</h1>
 <p>This application runs entirely in your browser. Connect through the Customer account page.</p>
 <button disabled="@Busy" @onclick="ReadProfileAsync">Read profile</button>
     <button disabled="@Busy" @onclick="LoadOrganizationsAsync">Load organizations</button>
@@ -17,7 +17,7 @@
         <label>Organization
             <select disabled="@Busy" @bind="SelectedOrganization">
                 <option value="@Guid.Empty">Select an approved organization</option>
-                @foreach (CustomerOrganization Organization in Organizations)
+                @foreach (IdentityOrganization Organization in Organizations)
                 {
                     <option value="@Organization.OrganizationId">@Organization.OrganizationName</option>
                 }
@@ -30,7 +30,7 @@
 @code {
     private string? Message;
 
-    private CustomerOrganization[] Organizations = Array.Empty<CustomerOrganization>();
+    private IdentityOrganization[] Organizations = Array.Empty<IdentityOrganization>();
     private Guid SelectedOrganization;
     private bool Busy;
 
@@ -38,7 +38,7 @@
     {
         await RunAsync(async () =>
         {
-            CustomerProfile Profile = await Api.GetMeAsync();
+            IdentityProfile Profile = await Api.GetMeAsync();
             Message = Profile.DisplayName ?? Profile.Subject;
         });
     }
@@ -57,7 +57,7 @@
     {
         await RunAsync(async () =>
         {
-            CustomerApiClient Valuation = new CustomerApiClient(Http, Options, Connection, CombinedSample.ValuationResource);
+            IdentityApiClient Valuation = new IdentityApiClient(Http, Options, Connection, CombinedSample.ValuationResource);
             Message = await CombinedSample.ReadValuationAsync(Valuation, SelectedOrganization);
         });
     }
@@ -73,7 +73,7 @@
         {
             await action();
         }
-        catch (CustomerAuthenticationException Failure)
+        catch (XtrIdentityException Failure)
         {
             Message = Failure.Code == "reconnect_required" ? "Connect your account to read your profile." : Failure.Message;
         }

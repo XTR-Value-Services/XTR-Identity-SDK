@@ -1,6 +1,6 @@
 # .NET 10 desktop SDK
 
-**Combined-consent local candidate:** 0.1.0-rc.5. Select MCS or XTR at startup. MCS combined-consent and XTR Authentication-only live acceptance are recorded in the release guide. This candidate is not publicly published. See [combined connection setup](../docs/combined-consent-dotnet.md) and [provider selection](../docs/dual-provider.md).
+**Combined-consent local candidate:** 0.1.0-rc.6. Select MCS or XTR at startup. MCS combined-consent and XTR Authentication-only live acceptance are recorded in the release guide. This candidate is not publicly published. See [combined connection setup](../docs/combined-consent-dotnet.md) and [provider selection](../docs/dual-provider.md).
 
 Windows-first OIDC client for public MCS or XTR desktop integrations. Uses native
 .NET networking, the system browser, S256 PKCE, and Microsoft IdentityModel for
@@ -8,29 +8,29 @@ discovery and signed ID-token validation. There is no XTR.Authentication depende
 
 ## Install and configure
 
-After publication: `dotnet add package Customer.Authentication.Desktop`.
-For source consumption, reference `Customer.Authentication.Desktop/Customer.Authentication.Desktop.csproj`.
-The SDK depends on the independently packaged `Customer.Authentication.Core` project
+After publication: `dotnet add package XTR.Identity.Desktop`.
+For source consumption, reference `XTR.Identity.Desktop/XTR.Identity.Desktop.csproj`.
+The SDK depends on the independently packaged `XTR.Identity.Core` project
 in this repository. Nothing is published by the local build commands below.
 
 ```csharp
-using Customer.Authentication;
-using Customer.Authentication.Desktop;
+using XTR.Identity;
+using XTR.Identity.Desktop;
 
-CustomerAuthenticationOptions Options = new CustomerAuthenticationOptions
+XtrIdentityOptions Options = new XtrIdentityOptions
 {
-    Provider = CustomerProvider.XTR,
+    Provider = IdentityProvider.XTR,
     ClientId = "your-approved-public-client-id"
 };
 using DesktopAuthenticationClient Authentication = new DesktopAuthenticationClient(Options);
-using HttpClient Http = CustomerApiClient.CreateHttpClient();
-CustomerApiClient Api = new CustomerApiClient(Http, Options, Authentication);
+using HttpClient Http = IdentityApiClient.CreateHttpClient();
+IdentityApiClient Api = new IdentityApiClient(Http, Options, Authentication);
 DesktopSession Session = await Authentication.LoginAsync();
-CustomerProfile Profile = await Api.GetMeAsync();
+IdentityProfile Profile = await Api.GetMeAsync();
 await Authentication.DisconnectAsync();
 ```
 
-Select `CustomerProvider.MCS` or `CustomerProvider.XTR` at startup. The client copies
+Select `IdentityProvider.MCS` or `IdentityProvider.XTR` at startup. The client copies
 configuration so later mutations do not change an active connection. Public issuer
 and API presets are included; HTTPS overrides support approved test environments.
 One connection may include multiple startup-configured resources under combined consent.
@@ -63,26 +63,26 @@ then clears tokens even if revocation fails; a failure is surfaced to the caller
 Neither operation clears the provider's browser session. Process exit loses the
 in-memory connection. Do not log tokens, authorization URLs, or callback query strings.
 
-`CustomerApiClient` supplies the eight typed directory methods and a constrained
+`IdentityApiClient` supplies the eight typed directory methods and a constrained
 `SendAsync` for other approved resource calls. Organization-bound calls require
 an explicit nonempty ID; the header is `MCS-Organization-Id` for either provider.
 Only profile and organization scopes are requested by default. Request additional
-scopes only when the provider has approved them. Use `CustomerApiClient.CreateHttpClient()`
+scopes only when the provider has approved them. Use `IdentityApiClient.CreateHttpClient()`
 to prevent bearer tokens being forwarded through redirects. Writes are never retried.
 
 ## Example, tests, packaging
 
-Set `CUSTOMER_AUTH_CLIENT_ID`, optionally `CUSTOMER_AUTH_PROVIDER=XTR`, then run
+Set `XTR_IDENTITY_CLIENT_ID`, optionally `XTR_IDENTITY_PROVIDER=XTR`, then run
 `dotnet run --project examples/WinFormsSample`. The WinForms example requires Windows
 and .NET 10 Desktop Runtime; the library itself targets `net10.0`.
 
 From the repository root:
 
 ```powershell
-dotnet build dotnet-desktop/tests/Customer.Authentication.Desktop.Checks
-dotnet dotnet-desktop/tests/Customer.Authentication.Desktop.Checks/bin/Debug/net10.0/Customer.Authentication.Desktop.Checks.dll
-dotnet pack shared/Customer.Authentication.Core -c Release -o artifacts/packages
-dotnet pack dotnet-desktop/Customer.Authentication.Desktop -c Release -o artifacts/packages
+dotnet build dotnet-desktop/tests/XTR.Identity.Desktop.Checks
+dotnet dotnet-desktop/tests/XTR.Identity.Desktop.Checks/bin/Debug/net10.0/XTR.Identity.Desktop.Checks.dll
+dotnet pack shared/XTR.Identity.Core -c Release -o artifacts/packages
+dotnet pack dotnet-desktop/XTR.Identity.Desktop -c Release -o artifacts/packages
 ```
 
 The executable test harness uses generated signing keys, fake HTTPS provider
@@ -92,4 +92,4 @@ a clean application. No package publication is performed. Source is MIT licensed
 
 ## Combined Authentication and Valuation consent
 
-The combined-consent source candidate adds `CustomerAuthenticationOptions.AdditionalResources`. Configure each additional API's `Resource`, HTTPS `ApiBaseAddress`, and `Scopes` at startup. One login approves all requested resources and uses one rotating refresh connection with separate API tokens. Existing single-resource setup remains supported. Combined setup requires approved `offline_access` and the matching backend/issuer rollout. See [combined .NET setup and API clients](../docs/combined-consent-dotnet.md). XTR has no deployed Valuation API; combined Authentication/Valuation testing uses MCS.
+The combined-consent source candidate adds `XtrIdentityOptions.AdditionalResources`. Configure each additional API's `Resource`, HTTPS `ApiBaseAddress`, and `Scopes` at startup. One login approves all requested resources and uses one rotating refresh connection with separate API tokens. Existing single-resource setup remains supported. Combined setup requires approved `offline_access` and the matching backend/issuer rollout. See [combined .NET setup and API clients](../docs/combined-consent-dotnet.md). XTR has no deployed Valuation API; combined Authentication/Valuation testing uses MCS.

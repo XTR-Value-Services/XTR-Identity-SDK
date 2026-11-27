@@ -1,6 +1,6 @@
 param(
     [Parameter(Mandatory)][string]$PackageDirectory,
-    [string]$Version = '0.1.0-rc.5'
+    [string]$Version = '0.1.0-rc.6'
 )
 $ErrorActionPreference = 'Stop'
 $Root = Split-Path $PSScriptRoot -Parent
@@ -25,16 +25,16 @@ $Project = @'
   </PropertyGroup>
   <ItemGroup>
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
-    <PackageReference Include="Customer.Authentication.Desktop" Version="VERSION" />
-    <PackageReference Include="Customer.Authentication.BlazorServer" Version="VERSION" />
-    <PackageReference Include="Customer.Authentication.BlazorWebAssembly" Version="VERSION" />
+    <PackageReference Include="XTR.Identity.Desktop" Version="VERSION" />
+    <PackageReference Include="XTR.Identity.BlazorServer" Version="VERSION" />
+    <PackageReference Include="XTR.Identity.BlazorWebAssembly" Version="VERSION" />
   </ItemGroup>
 </Project>
 '@
 $Project.Replace('VERSION', [Security.SecurityElement]::Escape($Version)) | Set-Content "$Work/ErrorChecks.csproj" -Encoding utf8
 @'
-@using Customer.Authentication
-@using Customer.Authentication.BlazorServer
+@using XTR.Identity
+@using XTR.Identity.BlazorServer
 @using Microsoft.AspNetCore.Components
 @using Microsoft.AspNetCore.Components.Web
 '@ | Set-Content "$Work/_Imports.razor" -Encoding utf8
@@ -45,7 +45,7 @@ $Configuration = @'
 <add key="Candidate" value="PACKAGE_PATH" />
 <add key="NuGet" value="https://api.nuget.org/v3/index.json" />
 </packageSources><packageSourceMapping>
-<packageSource key="Candidate"><package pattern="Customer.Authentication.*" /></packageSource>
+<packageSource key="Candidate"><package pattern="XTR.Identity.*" /></packageSource>
 <packageSource key="NuGet"><package pattern="*" /></packageSource>
 </packageSourceMapping></configuration>
 '@

@@ -3,12 +3,12 @@
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
-    <Version>0.1.0-rc.5</Version>
-    <Authors>Customer Authentication SDK contributors</Authors>
+    <Version>0.1.0-rc.6</Version>
+    <Authors>XTR Identity SDK contributors</Authors>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
-    <RepositoryUrl>https://github.com/XTR-Value-Services/Customer-Authentication-SDK</RepositoryUrl>
+    <RepositoryUrl>https://github.com/XTR-Value-Services/XTR-Identity-SDK</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
-    <PackageProjectUrl>https://github.com/XTR-Value-Services/Customer-Authentication-SDK</PackageProjectUrl>
+    <PackageProjectUrl>https://github.com/XTR-Value-Services/XTR-Identity-SDK</PackageProjectUrl>
     <Deterministic>true</Deterministic>
   </PropertyGroup>
 </Project>

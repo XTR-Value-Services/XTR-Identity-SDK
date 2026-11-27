@@ -1,18 +1,20 @@
-# Customer Authentication SDKs
+# XTR Identity SDKs
 
 Public source and installable SDKs for third-party OIDC connections to **MCS** or **XTR**.
 Select one provider at application startup. No package depends on `XTR.Authentication`.
 
+RC6 renames the public packages and APIs to **XTR.Identity**. Existing prerelease consumers should follow the [migration guide](docs/xtr-identity-migration.md). MCS combined-consent and XTR Authentication-only behavior are unchanged.
+
 | Platform | Source and quickstart | Package |
 | --- | --- | --- |
 | Python desktop | [python-desktop](python-desktop/README.md) | Python wheel / source distribution |
-| .NET 10 desktop | [dotnet-desktop](dotnet-desktop/README.md) | `Customer.Authentication.Desktop` |
-| .NET 10 Blazor Server | [dotnet-blazor-server](dotnet-blazor-server/README.md) | `Customer.Authentication.BlazorServer` |
-| .NET 10 Blazor WebAssembly | [dotnet-blazor-webassembly](dotnet-blazor-webassembly/README.md) | `Customer.Authentication.BlazorWebAssembly` |
+| .NET 10 desktop | [dotnet-desktop](dotnet-desktop/README.md) | `XTR.Identity.Desktop` |
+| .NET 10 Blazor Server | [dotnet-blazor-server](dotnet-blazor-server/README.md) | `XTR.Identity.BlazorServer` |
+| .NET 10 Blazor WebAssembly | [dotnet-blazor-webassembly](dotnet-blazor-webassembly/README.md) | `XTR.Identity.BlazorWebAssembly` |
 
-The .NET SDKs use `Customer.Authentication.Core` for public API contracts and authenticated HTTP access. Source consumers use project references; package consumers install their platform package and its transitive core dependency. Version 0.1.0-rc.5 supports MCS combined consent and XTR Authentication-only, selected at startup. All four SDKs passed live MCS sign-in, profile/organization reads, and renewal on November 24, 2026; see the scoped acceptance results in [dual-provider validation](docs/dual-provider-validation.md). Package feeds are not published by this repository's build.
+The .NET SDKs use `XTR.Identity.Core` for public API contracts and authenticated HTTP access. Source consumers use project references; package consumers install their platform package and its transitive core dependency. Version 0.1.0-rc.6 supports MCS combined consent and XTR Authentication-only, selected at startup. All four SDKs passed live MCS sign-in, profile/organization reads, and renewal on November 24, 2026; see the scoped acceptance results in [dual-provider validation](docs/dual-provider-validation.md). Package feeds are not published by this repository's build.
 
-The combined-consent local candidates are NuGet `0.1.0-rc.5` and Python `0.1.0rc5`. See [combined .NET setup](docs/combined-consent-dotnet.md), [combined Python setup](python-desktop/README.md). The required provider rollout and combined-consent live acceptance are complete for the documented flows. RC5 packages receive fresh automated validation; live evidence was collected on the preceding combined candidates.
+The combined-consent local candidates are NuGet `0.1.0-rc.6` and Python `0.1.0rc6`. See [combined .NET setup](docs/combined-consent-dotnet.md), [combined Python setup](python-desktop/README.md). The required provider rollout and combined-consent live acceptance are complete for the documented flows. RC6 packages receive fresh automated validation; live evidence was collected on the preceding combined candidates.
 
 See [dual-provider setup](docs/dual-provider.md) for current configuration and sample instructions. The [release candidate guide](docs/release-candidate.md) documents current installation, acceptance, and publication gates. Nothing has been publicly published.
 
@@ -35,11 +37,11 @@ Provider changes accompanying this release must be deployed before refresh, nati
 
 ## Build and distribution
 
-For the combined candidate, run `dotnet pack Customer.Authentication.slnx -c Release -p:PackageVersion=0.1.0-rc.5 -o artifacts/releases/0.1.0-rc.5/packages`. Run the verification commands in [validation](docs/validation.md). Install from the local candidate feed, for example:
+For the combined candidate, run `dotnet pack XTR.Identity.slnx -c Release -p:PackageVersion=0.1.0-rc.6 -o artifacts/releases/0.1.0-rc.6/packages`. Run the verification commands in [validation](docs/validation.md). Install from the local candidate feed, for example:
 
 ```powershell
-dotnet nuget add source C:/Repos/Customer-Authentication-SDK/artifacts/releases/0.1.0-rc.5/packages --name CustomerAuthenticationRC5
-dotnet add package Customer.Authentication.BlazorServer --version 0.1.0-rc.5
+dotnet nuget add source C:/Repos/XTR-Identity-SDK/artifacts/releases/0.1.0-rc.6/packages --name XtrIdentityRC6
+dotnet add package XTR.Identity.BlazorServer --version 0.1.0-rc.6
 ```
 
 Python build and local installation commands are in its quickstart. Feed publication, registry ownership, production registrations, and live customer sign-in are separate release actions.

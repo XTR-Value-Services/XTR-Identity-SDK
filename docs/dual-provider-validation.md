@@ -1,3 +1,5 @@
+> Historical record: package names and versions below predate XTR.Identity. For current names, see [migration](xtr-identity-migration.md).
+
 > Historical RC2 validation. For combined-consent RC5 and completed live acceptance, see [the current release guide](release-candidate.md).
 
 # Dual-provider preparation validation

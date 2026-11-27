@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <PackageId>XTR.Identity.Desktop</PackageId>
+    <Description>Windows-first desktop OIDC client for MCS and XTR.</Description>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../shared/XTR.Identity.Core/XTR.Identity.Core.csproj" />
+    <PackageReference Include="Microsoft.IdentityModel.Protocols.OpenIdConnect" Version="8.19.2" />
+    <None Include="../README.md" Pack="true" PackagePath="/" />
+    <InternalsVisibleTo Include="XTR.Identity.Desktop.Checks" />
+  </ItemGroup>
+</Project>

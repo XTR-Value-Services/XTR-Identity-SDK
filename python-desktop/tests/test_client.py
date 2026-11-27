@@ -13,7 +13,7 @@ from joserfc import jwt
 from joserfc.jwk import RSAKey
 from requests.adapters import BaseAdapter
 
-from customer_authentication import AuthenticationError, CustomerClient, Options, Provider, ResourceOptions
+from xtr_identity import AuthenticationError, IdentityClient, Options, Provider, ResourceOptions
 from dataclasses import replace
 
 
@@ -180,7 +180,7 @@ class ClientTests(unittest.TestCase):
 
     def make_client(self, provider=Provider.MCS):
         server = FakeProvider()
-        client = CustomerClient(Options(provider, "test-desktop", authority=server.issuer,
+        client = IdentityClient(Options(provider, "test-desktop", authority=server.issuer,
                                         api_base_address="https://api.example.test/"), open_browser=server.open_browser)
         client._http.mount("https://", server)
         self.addCleanup(client.close)
@@ -388,7 +388,7 @@ class CombinedConnectionTests(unittest.TestCase):
                           api_base_address="https://directory.example.test/api-base/",
                           additional_resources=(ResourceOptions(self.valuation, "https://valuation.example.test/",
                                                                  ("valuation.plugins.read", "valuation.models.read")),))
-        client = CustomerClient(options, open_browser=server.open_browser)
+        client = IdentityClient(options, open_browser=server.open_browser)
         if narrowed_resource is not None:
             removed = "auth.organizations.read" if narrowed_resource == self.auth else "valuation.plugins.read"
             server.scope_overrides[narrowed_resource] = " ".join(

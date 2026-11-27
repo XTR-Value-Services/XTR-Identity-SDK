@@ -3,10 +3,10 @@ $SdkRoot = Split-Path $PSScriptRoot -Parent
 $PackageOutput = Join-Path $SdkRoot 'artifacts/packages'
 New-Item -ItemType Directory -Force -Path $PackageOutput | Out-Null
 $Projects = @(
-    'shared/Customer.Authentication.Core/Customer.Authentication.Core.csproj',
-    'dotnet-desktop/Customer.Authentication.Desktop/Customer.Authentication.Desktop.csproj',
-    'dotnet-blazor-server/src/Customer.Authentication.BlazorServer/Customer.Authentication.BlazorServer.csproj',
-    'dotnet-blazor-webassembly/src/Customer.Authentication.BlazorWebAssembly/Customer.Authentication.BlazorWebAssembly.csproj'
+    'shared/XTR.Identity.Core/XTR.Identity.Core.csproj',
+    'dotnet-desktop/XTR.Identity.Desktop/XTR.Identity.Desktop.csproj',
+    'dotnet-blazor-server/src/XTR.Identity.BlazorServer/XTR.Identity.BlazorServer.csproj',
+    'dotnet-blazor-webassembly/src/XTR.Identity.BlazorWebAssembly/XTR.Identity.BlazorWebAssembly.csproj'
 )
 foreach ($Project in $Projects)
 {

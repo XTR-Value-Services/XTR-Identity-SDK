@@ -1,6 +1,6 @@
 # Provider rollout
 
-This is a staged deployment checklist, not an automatically executed migration. XTR rollout and the documented live acceptance flows were completed November 24, 2026. MCS combined-consent services and Valuation exact-origin CORS are deployed and verified. XTR remains Authentication-only. RC5 preparation does not redeploy either provider.
+This is a staged deployment checklist, not an automatically executed migration. XTR rollout and the documented live acceptance flows were completed November 24, 2026. MCS combined-consent services and Valuation exact-origin CORS are deployed and verified. XTR remains Authentication-only. RC6 preparation does not redeploy either provider.
 
 The numbered steps below describe deployment prerequisites for a new environment; do not replay completed XTR migrations or registrations.
 

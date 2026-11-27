@@ -1,27 +1,27 @@
-# Combined-consent release candidate RC5
+# XTR.Identity release candidate RC6
 
-Prepared November 26, 2026. NuGet **0.1.0-rc.5**; Python **0.1.0rc5**. Local review artifacts only: no public publication or production deployment is performed by this release preparation.
+Prepared November 26, 2026. NuGet **0.1.0-rc.6**; Python **0.1.0rc6**. Local review artifacts only: no public publication or production deployment is performed by this release preparation.
 
 ## Supported scope
 
 All four SDKs support one startup-selected provider. MCS supports Authentication and Valuation through one combined consent and connection, with resource-specific API tokens and one rotating refresh credential. XTR is Authentication-only; no XTR Valuation service is offered. Samples explicitly reject XTR Valuation opt-in.
 
-The candidate contains the tested combined-consent implementation from NuGet `0.1.0-combined.3` and Python `0.1.0rc4+combined`, with updated release metadata and documentation. The original 24-hour cutoff remains fixed across renewal. Existing independent connections are not silently merged: establish a new combined connection. SDKs provide Authentication API helpers and destination-restricted HTTP clients, not a typed Valuation SDK.
+This candidate renames the RC5 packages, namespaces, public types, startup methods, Python imports, and browser asset paths to XTR.Identity. See [migration](xtr-identity-migration.md). It preserves the combined-consent behavior previously accepted on NuGet `0.1.0-combined.3` and Python `0.1.0rc4+combined`. The original 24-hour cutoff remains fixed across renewal. Existing independent connections are not silently merged: establish a new combined connection. SDKs provide Authentication API helpers and destination-restricted HTTP clients, not a typed Valuation SDK.
 
 ## Local installation
 
-Extract the release bundle and set `$CandidatePackages` to its `packages` directory. Keep nuget.org available for public dependencies and map `Customer.Authentication.*` to the local candidate feed.
+Extract the release bundle and set `$CandidatePackages` to its `packages` directory. Keep nuget.org available for public dependencies and map `XTR.Identity.*` to the local candidate feed.
 
 ```powershell
-dotnet nuget add source $CandidatePackages --name CustomerAuthenticationRC5
-dotnet add package Customer.Authentication.Desktop --version 0.1.0-rc.5
-# Or Customer.Authentication.BlazorServer / Customer.Authentication.BlazorWebAssembly.
-python -m pip install "$CandidatePackages/customer_authentication_desktop-0.1.0rc5-py3-none-any.whl"
+dotnet nuget add source $CandidatePackages --name XtrIdentityRC6
+dotnet add package XTR.Identity.Desktop --version 0.1.0-rc.6
+# Or XTR.Identity.BlazorServer / XTR.Identity.BlazorWebAssembly.
+python -m pip install "$CandidatePackages/xtr_identity-0.1.0rc6-py3-none-any.whl"
 # Alternatively, install the source distribution:
-python -m pip install "$CandidatePackages/customer_authentication_desktop-0.1.0rc5.tar.gz"
+python -m pip install "$CandidatePackages/xtr_identity-0.1.0rc6.tar.gz"
 ```
 
-Each .NET platform package includes `Customer.Authentication.Core` transitively. The complete source archive contains the four SDKs, shared examples, tests, build scripts, and MIT/dependency notices. Use project references for .NET source installation or `python -m pip install ./python-desktop` for Python. See the platform quickstarts and [combined .NET configuration](combined-consent-dotnet.md).
+Each .NET platform package includes `XTR.Identity.Core` transitively. The complete source archive contains the four SDKs, shared examples, tests, build scripts, and MIT/dependency notices. Use project references for .NET source installation or `python -m pip install ./python-desktop` for Python. See the platform quickstarts and [combined .NET configuration](combined-consent-dotnet.md).
 
 ## Provider onboarding
 
@@ -31,9 +31,9 @@ For WASM, approve the exact HTTPS origin on the web registration and wait for sy
 
 ## Validation and live evidence
 
-The bundle's `VALIDATION.json` and `reports` directory describe the exact RC5 checks and package hashes. Clean consumers use package references and a new NuGet cache. Python wheel/source installations use separate virtual environments. Protocol and browser fixtures exercise MCS and XTR, combined resource selection, rotating refresh, expiry, API errors, destination restrictions, and connection isolation. Package/source inspection and dependency/license audits are point-in-time checks, not an exhaustive security assessment.
+The bundle's `VALIDATION.json`, `reports` directory, and checksums describe the exact RC6 artifacts. Three sample consumers and two protocol harnesses use package references and a new isolated NuGet cache. Python wheel/source installations use separate virtual environments. Protocol and browser fixtures exercise MCS and XTR, combined resource selection, rotating refresh, expiry, API errors, destination restrictions, and connection isolation. Installed Blazor samples verify the renamed route assemblies and static assets. Package inspection enforces the new names and repository metadata. Runtime dependency versions are unchanged; dependency advisory/license reviews belong to the preceding RC5 record, not a new RC6 audit.
 
-Live production acceptance was performed on the preceding combined candidates, not claimed as a new RC5 production run:
+Live production acceptance was performed on the preceding combined candidates, not claimed as a new RC6 production run:
 
 | Platform | MCS combined consent | XTR |
 | --- | --- | --- |
@@ -48,4 +48,4 @@ Windows is the accepted desktop platform. Blazor Server defaults to an in-memory
 
 ## Separate public release actions
 
-Review the source snapshot and checksums, choose the public version, confirm NuGet/Python feed ownership and source hosting, and approve publication separately. If runtime source or dependencies change, rebuild and revalidate. No package publication, production deployment, registration mutation, or live customer sign-in is part of RC5 preparation.
+Review the source snapshot and checksums, choose the public version, confirm NuGet/Python feed ownership and source hosting, and approve publication separately. If runtime source or dependencies change, rebuild and revalidate. No package publication, production deployment, registration mutation, or live customer sign-in is part of RC6 preparation.

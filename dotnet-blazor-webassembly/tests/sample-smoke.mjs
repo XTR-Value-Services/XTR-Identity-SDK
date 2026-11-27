@@ -4,7 +4,7 @@ import { dirname, resolve } from "node:path";
 import { chromium } from "playwright";
 
 const address = new URL(process.argv[2] || "https://localhost:7443/");
-const provider = process.env.CUSTOMER_AUTH_PROVIDER || "MCS";
+const provider = process.env.XTR_IDENTITY_PROVIDER || "MCS";
 assert.ok(["MCS", "XTR"].includes(provider), "Select a supported provider for the sample smoke test.");
 const screenshot = resolve(process.argv[3] || "artifacts/wasm-sample-smoke.png");
 const browser = await chromium.launch({
@@ -44,16 +44,16 @@ try {
     assert.equal(await page.locator("#blazor-error-ui").isVisible(), false);
     console.log(`PASS compiled library route renders ${provider} account and Connect button`);
 
-    const bundle = await context.request.get(new URL("_content/Customer.Authentication.BlazorWebAssembly/customer-authentication.js", address).href);
+    const bundle = await context.request.get(new URL("_content/XTR.Identity.BlazorWebAssembly/xtr-identity.js", address).href);
     assert.equal(bundle.status(), 200);
     assert.match(await bundle.text(), /validateTokens/);
-    const notices = await context.request.get(new URL("_content/Customer.Authentication.BlazorWebAssembly/THIRD-PARTY-NOTICES.txt", address).href);
+    const notices = await context.request.get(new URL("_content/XTR.Identity.BlazorWebAssembly/THIRD-PARTY-NOTICES.txt", address).href);
     assert.equal(notices.status(), 200);
     assert.match(await notices.text(), /oidc-client-ts/);
     console.log("PASS browser bundle and third-party notices served through static web assets");
 
     await page.getByRole("link", { name: "Home", exact: true }).click();
-    await page.getByRole("heading", { name: "Customer Authentication", exact: true }).waitFor();
+    await page.getByRole("heading", { name: "XTR Identity", exact: true }).waitFor();
     await page.getByRole("button", { name: "Read profile", exact: true }).click();
     if (process.argv.includes("--diagnostics")) {
         console.log("Diagnostics: " + JSON.stringify(await page.evaluate(async () => ({

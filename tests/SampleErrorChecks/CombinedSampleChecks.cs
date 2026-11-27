@@ -1,7 +1,7 @@
 using System.Net;
 using System.Net.Http.Json;
-using Customer.Authentication;
-using Customer.Authentication.Examples;
+using XTR.Identity;
+using XTR.Identity.Examples;
 
 namespace ErrorMessageChecks
 {
@@ -9,7 +9,7 @@ namespace ErrorMessageChecks
     {
         public static async Task<int> RunAsync()
         {
-            CustomerAuthenticationOptions Xtr = new CustomerAuthenticationOptions { Provider = CustomerProvider.XTR, ClientId = "sample-check" };
+            XtrIdentityOptions Xtr = new XtrIdentityOptions { Provider = IdentityProvider.XTR, ClientId = "sample-check" };
             CombinedSample.Configure(Xtr, "false");
             Xtr.Validate();
             if (Xtr.GetResources().Length != 1)
@@ -25,7 +25,7 @@ namespace ErrorMessageChecks
             {
             }
 
-            CustomerAuthenticationOptions Mcs = new CustomerAuthenticationOptions { Provider = CustomerProvider.MCS, ClientId = "sample-check" };
+            XtrIdentityOptions Mcs = new XtrIdentityOptions { Provider = IdentityProvider.MCS, ClientId = "sample-check" };
             CombinedSample.Configure(Mcs, "true");
             Mcs.Validate();
             if (Mcs.GetResources().Length != 2 || Mcs.GetScopes().Length != 7)
@@ -34,7 +34,7 @@ namespace ErrorMessageChecks
             }
             Fixture Handler = new Fixture();
             using HttpClient Http = new HttpClient(Handler);
-            CustomerApiClient Valuation = new CustomerApiClient(Http, Mcs, Handler, CombinedSample.ValuationResource);
+            IdentityApiClient Valuation = new IdentityApiClient(Http, Mcs, Handler, CombinedSample.ValuationResource);
             string Empty = await CombinedSample.ReadValuationAsync(Valuation, Guid.Empty);
             if (Handler.Requests != 0 || !Empty.Contains("select"))
             {
@@ -45,8 +45,8 @@ namespace ErrorMessageChecks
             {
                 throw new InvalidOperationException("Read-only Valuation response or empty-model handling failed.");
             }
-            CustomerApiClient Authentication = new CustomerApiClient(Http, Mcs, Handler);
-            CustomerOrganization[] Organizations = await CombinedSample.LoadOrganizationsAsync(Authentication);
+            IdentityApiClient Authentication = new IdentityApiClient(Http, Mcs, Handler);
+            IdentityOrganization[] Organizations = await CombinedSample.LoadOrganizationsAsync(Authentication);
             if (Organizations.Length != 2 || Handler.Requests != 6)
             {
                 throw new InvalidOperationException("Organization pagination failed.");
@@ -57,14 +57,14 @@ namespace ErrorMessageChecks
                 await CombinedSample.LoadOrganizationsAsync(Authentication);
                 throw new InvalidOperationException("Repeated cursor was accepted.");
             }
-            catch (CustomerAuthenticationException Failure) when (Failure.Code == "invalid_page")
+            catch (XtrIdentityException Failure) when (Failure.Code == "invalid_page")
             {
             }
             Console.WriteLine("PASS combined sample: XTR-only guard, MCS scopes, organization selection, API token binding, read-only models/rates and pagination.");
             return 7;
         }
 
-        private sealed class Fixture : HttpMessageHandler, ICustomerResourceTokenProvider
+        private sealed class Fixture : HttpMessageHandler, IIdentityResourceTokenProvider
         {
             public static readonly Guid Organization = Guid.Parse("11111111-1111-1111-1111-111111111111");
             private static readonly Guid Model = Guid.Parse("22222222-2222-2222-2222-222222222222");
@@ -104,8 +104,8 @@ namespace ErrorMessageChecks
                     "/api/Rates/Structural" => new { OrganizationStructuralSeries = new[] { new { ID = Model, SeriesName = "Fixture model" } }, DefaultStructuralSeries = Array.Empty<object>() },
                     "/api/Rates/Structural/22222222-2222-2222-2222-222222222222" => new { SeriesID = Model, Rates = new { } },
                     "/api/Rates/Improvement" => new { SeriesList = Array.Empty<object>(), DefaultSeriesList = Array.Empty<object>() },
-                    "/api/Integrations/v1/Organizations" => new CustomerPage<CustomerOrganization>(
-                        new[] { new CustomerOrganization(Organization, "Fixture organization") },
+                    "/api/Integrations/v1/Organizations" => new IdentityPage<IdentityOrganization>(
+                        new[] { new IdentityOrganization(Organization, "Fixture organization") },
                         RepeatCursor || string.IsNullOrEmpty(request.RequestUri.Query) ? "page-two" : null),
                     _ => throw new InvalidOperationException("Unexpected destination.")
                 };

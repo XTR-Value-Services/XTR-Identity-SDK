@@ -7,7 +7,7 @@ assumptions:
     claim: These response field names and header requirements match the existing public integration controller.
     reason: The fixture was derived from VendorIntegrationsController and the SDK typed contracts.
     verification: Static contract comparison; local HTTP execution is recorded in docs/validation.md.
-    source: postman/mocks/authentication-api/default.js; shared/Customer.Authentication.Core/Models.cs
+    source: postman/mocks/authentication-api/default.js; shared/XTR.Identity.Core/Models.cs
     updated_at: '2026-11-22'
   - id: live-provider-grants
     status: unknown

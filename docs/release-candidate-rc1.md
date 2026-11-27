@@ -1,3 +1,5 @@
+> Historical record: package names and versions below predate XTR.Identity. For current names, see [migration](xtr-identity-migration.md).
+
 # Historical RC1 record — superseded by RC5
 
 See [current release candidate](release-candidate.md). The statements below describe the November 24 RC1 release only.

@@ -1,30 +1,30 @@
-"""Run with CUSTOMER_AUTH_CLIENT_ID and CUSTOMER_AUTH_PROVIDER=MCS|XTR."""
+"""Run with XTR_IDENTITY_CLIENT_ID and XTR_IDENTITY_PROVIDER=MCS|XTR."""
 import os
 import queue
 import threading
 import tkinter as tk
 from tkinter import messagebox, ttk
 
-from customer_authentication import AuthenticationError, CustomerClient, Options, Provider
+from xtr_identity import AuthenticationError, IdentityClient, Options, Provider
 
 
 def main() -> None:
     window = tk.Tk()
     window.title("Customer connection")
     window.geometry("680x280")
-    client_id = os.environ.get("CUSTOMER_AUTH_CLIENT_ID", "")
+    client_id = os.environ.get("XTR_IDENTITY_CLIENT_ID", "")
     if not client_id:
-        messagebox.showerror("Startup configuration", "Set CUSTOMER_AUTH_CLIENT_ID to your approved public client ID.")
+        messagebox.showerror("Startup configuration", "Set XTR_IDENTITY_CLIENT_ID to your approved public client ID.")
         window.destroy()
         return
     try:
-        provider = Provider(os.environ.get("CUSTOMER_AUTH_PROVIDER", ""))
+        provider = Provider(os.environ.get("XTR_IDENTITY_PROVIDER", ""))
     except ValueError:
-        messagebox.showerror("Startup configuration", "Set CUSTOMER_AUTH_PROVIDER to MCS or XTR.")
+        messagebox.showerror("Startup configuration", "Set XTR_IDENTITY_PROVIDER to MCS or XTR.")
         window.destroy()
         return
     window.title(f"{provider.value} customer connection")
-    client = CustomerClient(Options(provider, client_id))
+    client = IdentityClient(Options(provider, client_id))
     status = tk.StringVar(value="Sign in using your system browser.")
     events: queue.Queue[str] = queue.Queue()
     cancellation = threading.Event()

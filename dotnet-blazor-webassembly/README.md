@@ -1,17 +1,17 @@
 # Standalone Blazor WebAssembly
 
-**Combined-consent local candidate:** 0.1.0-rc.5. Select MCS or XTR at startup. MCS combined-consent and XTR Authentication-only live acceptance are recorded in the release guide. This candidate is not publicly published. See [combined connection setup](../docs/combined-consent-dotnet.md) and [provider selection](../docs/dual-provider.md).
+**Combined-consent local candidate:** 0.1.0-rc.6. Select MCS or XTR at startup. MCS combined-consent and XTR Authentication-only live acceptance are recorded in the release guide. This candidate is not publicly published. See [combined connection setup](../docs/combined-consent-dotnet.md) and [provider selection](../docs/dual-provider.md).
 
-Install `Customer.Authentication.BlazorWebAssembly` for .NET 10, or reference the source project under `src`. No backend host or client secret is required. Your static host must serve `index.html` for client-side routes, including authentication callbacks.
+Install `XTR.Identity.BlazorWebAssembly` for .NET 10, or reference the source project under `src`. No backend host or client secret is required. Your static host must serve `index.html` for client-side routes, including authentication callbacks.
 
 ```csharp
-using Customer.Authentication;
-using Customer.Authentication.BlazorWebAssembly;
+using XTR.Identity;
+using XTR.Identity.BlazorWebAssembly;
 
-builder.Services.AddCustomerWebAssemblyAuthentication(Options =>
+builder.Services.AddXtrIdentity(Options =>
 {
-    Options.Provider = CustomerProvider.XTR;
-    Options.ClientId = builder.Configuration["CustomerAuthentication:ClientId"]!;
+    Options.Provider = IdentityProvider.XTR;
+    Options.ClientId = builder.Configuration["XtrIdentity:ClientId"]!;
 });
 ```
 
@@ -19,7 +19,7 @@ Add the library's route assembly to the application's existing Router:
 
 ```razor
 <Router AppAssembly="typeof(App).Assembly"
-        AdditionalAssemblies="new[] { typeof(CustomerAccount).Assembly }">
+        AdditionalAssemblies="new[] { typeof(IdentityAccount).Assembly }">
     <Found Context="RouteData">
         <AuthorizeRouteView RouteData="RouteData" />
     </Found>
@@ -30,7 +30,7 @@ Import the SDK namespace in `_Imports.razor`. Add a navigation link to `customer
 
 Register the exact HTTPS callback `https://your-app.example/authentication/login-callback` and approve the application's origin on both issuer and AuthenticationAPI. Include your application base path in callback registration and configure the HTML `<base>` accordingly. Defaults request `openid profile offline_access auth.profile.read auth.organizations.read`. Other reads need their separately approved scopes. The account page does not provision clients or organization grants.
 
-Inject `CustomerApiClient` for typed API reads and `CustomerBrowserSession` for the selected organization and sign-out/disconnect. Pass `Session.OrganizationId` explicitly to organization-specific API methods. APIs enforce authorization; browser UI state is not an authorization boundary.
+Inject `IdentityApiClient` for typed API reads and `IdentityBrowserSession` for the selected organization and sign-out/disconnect. Pass `Session.OrganizationId` explicitly to organization-specific API methods. APIs enforce authorization; browser UI state is not an authorization boundary.
 
 The package uses Microsoft's public Blazor authentication interfaces with bundled **oidc-client-ts** and **jose**. The maintained browser libraries supply code/PKCE/refresh protocol handling and full ID-token signature verification; the older JavaScript bundled with Microsoft's authentication package is not loaded. No CDN or runtime npm installation is needed. Upstream license notices ship alongside the static assets.
 
@@ -44,14 +44,14 @@ Refresh is serialized and stops at the original 24-hour bound. Expired, rejected
 
 Set the assigned public client ID in `examples/WasmSample/wwwroot/appsettings.json`; all content in `wwwroot` is public. Run `dotnet run --project examples/WasmSample --launch-profile https` with a trusted development certificate and the corresponding approved callback/origin. The sample launches no browser automatically.
 
-The checked-in browser bundle is included in the NuGet package. To rebuild browser source: `npm ci`, `npm run build`, `npm test` from this directory. Then `dotnet build src/Customer.Authentication.BlazorWebAssembly` and `dotnet pack src/Customer.Authentication.BlazorWebAssembly -o ../artifacts/packages`. Package installation does not require Node.js.
+The checked-in browser bundle is included in the NuGet package. To rebuild browser source: `npm ci`, `npm run build`, `npm test` from this directory. Then `dotnet build src/XTR.Identity.BlazorWebAssembly` and `dotnet pack src/XTR.Identity.BlazorWebAssembly -o ../artifacts/packages`. Package installation does not require Node.js.
 
 Run `npm run test:browser` for the protocol browser checks in `tests/browser-checks.mjs`; they use synthetic HTTPS routes and headless Edge on Windows (Playwright Chromium elsewhere, or `BROWSER_EXECUTABLE`). They do not authenticate against production. See the repository validation document for execution evidence and remaining live acceptance requirements.
 
 Validation completed: 13 signed-token/transport tests, 11 browser scenario groups, and four compiled source-sample smoke groups. Coverage includes concurrent refresh, duplicate tabs, delayed refresh during pagehide and hard owner unload, forged signatures, scope expansion, absolute expiry, and revocation failure. The compiled sample checks library routing, packaged assets, anonymous API handling, and route reloads with zero external requests. Run `node tests/sample-smoke.mjs https://localhost:7443/` against the running sample to repeat its checks. Live provider onboarding and real-account acceptance remain separate.
 
-Run `node --use-system-ca tests/sample-connect.mjs https://localhost:7443/` (set `CUSTOMER_AUTH_PROVIDER=XTR` for the XTR sample) to verify that the compiled Connect button enters the packaged login route and emits an authorization request with S256 PKCE, state, nonce, and the configured callback, resource, and scopes. This test fulfills provider discovery and authorization requests locally; it does not sign in to production. The local development HTTPS certificate must be trusted.
+Run `node --use-system-ca tests/sample-connect.mjs https://localhost:7443/` (set `XTR_IDENTITY_PROVIDER=XTR` for the XTR sample) to verify that the compiled Connect button enters the packaged login route and emits an authorization request with S256 PKCE, state, nonce, and the configured callback, resource, and scopes. This test fulfills provider discovery and authorization requests locally; it does not sign in to production. The local development HTTPS certificate must be trusted.
 
 ## Combined Authentication and Valuation consent
 
-The combined-consent source candidate adds `CustomerAuthenticationOptions.AdditionalResources`. Configure each additional API's `Resource`, HTTPS `ApiBaseAddress`, and `Scopes` at startup. One login approves all requested resources and uses one rotating refresh connection with separate API tokens. Existing single-resource setup remains supported. Combined setup requires approved `offline_access` and the matching backend/issuer rollout. See [combined .NET setup and API clients](../docs/combined-consent-dotnet.md). XTR has no deployed Valuation API; combined Authentication/Valuation testing uses MCS.
+The combined-consent source candidate adds `XtrIdentityOptions.AdditionalResources`. Configure each additional API's `Resource`, HTTPS `ApiBaseAddress`, and `Scopes` at startup. One login approves all requested resources and uses one rotating refresh connection with separate API tokens. Existing single-resource setup remains supported. Combined setup requires approved `offline_access` and the matching backend/issuer rollout. See [combined .NET setup and API clients](../docs/combined-consent-dotnet.md). XTR has no deployed Valuation API; combined Authentication/Valuation testing uses MCS.

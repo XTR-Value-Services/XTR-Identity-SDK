@@ -12,8 +12,8 @@ const browser = await chromium.launch({
 const pair = await generateKeyPair("RS256");
 const attacker = await generateKeyPair("RS256");
 const key = { ...await exportJWK(pair.publicKey), kid: "current", use: "sig", alg: "RS256" };
-const moduleText = await readFile(new URL("../src/Customer.Authentication.BlazorWebAssembly/wwwroot/customer-authentication.js", import.meta.url), "utf8");
-const provider = process.env.CUSTOMER_AUTH_PROVIDER;
+const moduleText = await readFile(new URL("../src/XTR.Identity.BlazorWebAssembly/wwwroot/xtr-identity.js", import.meta.url), "utf8");
+const provider = process.env.XTR_IDENTITY_PROVIDER;
 if (provider) assert.ok(["MCS", "XTR"].includes(provider));
 const issuer = provider === "MCS" ? "https://mcsaccount.azurewebsites.net/"
     : provider === "XTR" ? "https://xtraccountserver-bah0h5bqfbb5cje8.centralus-01.azurewebsites.net/"

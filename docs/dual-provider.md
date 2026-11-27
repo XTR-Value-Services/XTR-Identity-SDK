@@ -1,10 +1,10 @@
 # Using either MCS or XTR
 
-Preparation candidate: NuGet `0.1.0-rc.5`, Python `0.1.0rc5`. The same four SDKs serve either provider, selected once at application startup. No separate MCS packages or private authentication dependencies are required. Existing XTR RC1 artifacts remain unchanged.
+Preparation candidate: NuGet `0.1.0-rc.6`, Python `0.1.0rc6`. The same four SDKs serve either provider, selected once at application startup. No separate MCS packages or private authentication dependencies are required. Existing XTR RC1 artifacts remain unchanged.
 
 | Setting | MCS | XTR |
 | --- | --- | --- |
-| .NET provider | `CustomerProvider.MCS` | `CustomerProvider.XTR` |
+| .NET provider | `IdentityProvider.MCS` | `IdentityProvider.XTR` |
 | Python provider | `Provider.MCS` | `Provider.XTR` |
 | Authority | `https://mcsaccount.azurewebsites.net/` | `https://xtraccountserver-bah0h5bqfbb5cje8.centralus-01.azurewebsites.net/` |
 | API base | `https://mooreauthenticationapi.azurewebsites.net/` | `https://authenticationapi20260323130653-cvdjgqh9ffdqcpaz.centralus-01.azurewebsites.net/` |
@@ -20,24 +20,24 @@ Run commands from the repository root. MCS acceptance registrations now exist, b
 Python desktop:
 
 ```powershell
-$env:CUSTOMER_AUTH_PROVIDER = 'MCS' # or XTR
-$env:CUSTOMER_AUTH_CLIENT_ID = 'your-approved-public-client-id'
+$env:XTR_IDENTITY_PROVIDER = 'MCS' # or XTR
+$env:XTR_IDENTITY_CLIENT_ID = 'your-approved-public-client-id'
 python python-desktop/examples/tkinter_app.py
 ```
 
 .NET desktop (explicit settings avoid saved launch-profile overrides):
 
 ```powershell
-$env:CUSTOMER_AUTH_PROVIDER = 'MCS' # or XTR
-$env:CUSTOMER_AUTH_CLIENT_ID = 'your-approved-public-client-id'
+$env:XTR_IDENTITY_PROVIDER = 'MCS' # or XTR
+$env:XTR_IDENTITY_CLIENT_ID = 'your-approved-public-client-id'
 dotnet run --project dotnet-desktop/examples/WinFormsSample --no-launch-profile
 ```
 
 Blazor Server:
 
 ```powershell
-$env:CustomerAuthentication__Provider = 'MCS' # or XTR
-$env:CustomerAuthentication__ClientId = 'your-approved-public-client-id'
+$env:XtrIdentity__Provider = 'MCS' # or XTR
+$env:XtrIdentity__ClientId = 'your-approved-public-client-id'
 dotnet run --project dotnet-blazor-server/examples/ServerSample --no-launch-profile --urls https://localhost:7444
 ```
 
@@ -53,6 +53,6 @@ Use `--launch-profile XTR` for the existing XTR configuration. The WASM dev serv
 
 ## Verification and release boundary
 
-The controlled .NET desktop, shared/Server, and Python suites exercise both provider selections. Preset assertions verify actual issuer/API defaults without network calls. The compiled WASM Connect test can override startup configuration locally for each brand using `CUSTOMER_AUTH_FIXTURE_CONFIG=1` and `CUSTOMER_AUTH_PROVIDER=MCS` or `XTR`; it intercepts provider traffic. Browser protocol/security tests use a controlled issuer.
+The controlled .NET desktop, shared/Server, and Python suites exercise both provider selections. Preset assertions verify actual issuer/API defaults without network calls. The compiled WASM Connect test can override startup configuration locally for each brand using `XTR_IDENTITY_FIXTURE_CONFIG=1` and `XTR_IDENTITY_PROVIDER=MCS` or `XTR`; it intercepts provider traffic. Browser protocol/security tests use a controlled issuer.
 
 Build with `scripts/build.ps1`; Python uses `python -m build python-desktop`. Artifacts are local only. The historical RC1 XTR live record remains in [release-candidate.md](release-candidate.md). MCS schema/API/issuer rollout, Connected Applications enablement, four acceptance registrations, and approved grants are deployed. Live RC2 sign-in, profile/organization reads, and rotating renewal passed on all four platforms; WebAssembly reload and duplicate-tab isolation also passed. See the scoped results in [dual-provider validation](dual-provider-validation.md). Recheck XTR when releasing changed packages. Public publication remains a separate action; frozen RC2 archives retain their original preparation record.

@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { chromium } from "playwright";
 
 const address = new URL(process.argv[2] || "https://localhost:7443/");
-const provider = process.env.CUSTOMER_AUTH_PROVIDER || "MCS";
+const provider = process.env.XTR_IDENTITY_PROVIDER || "MCS";
 assert.ok(["MCS", "XTR"].includes(provider));
 const issuer = provider === "MCS"
     ? "https://mcsaccount.azurewebsites.net/"
@@ -17,8 +17,8 @@ const unexpected = [];
 const errors = [];
 let authorization;
 let discoveryRequests = 0;
-const fixture = process.env.CUSTOMER_AUTH_FIXTURE_CONFIG === "1";
-const fixtureConfiguration = { CustomerAuthentication: { Provider: provider, ClientId: `fixture-${provider.toLowerCase()}-wasm` } };
+const fixture = process.env.XTR_IDENTITY_FIXTURE_CONFIG === "1";
+const fixtureConfiguration = { XtrIdentity: { Provider: provider, ClientId: `fixture-${provider.toLowerCase()}-wasm` } };
 const cors = { "access-control-allow-origin": address.origin };
 // Keep the compiled application real, but fulfill every provider request locally.
 await context.route("**/*", async route => {
@@ -53,7 +53,7 @@ await context.route("**/*", async route => {
 });
 try {
     const configuration = fixture ? fixtureConfiguration : await (await context.request.get(new URL("appsettings.json", address).href)).json();
-    assert.equal(configuration.CustomerAuthentication.Provider, provider);
+    assert.equal(configuration.XtrIdentity.Provider, provider);
     const page = await context.newPage();
     page.on("pageerror", error => errors.push(error.message));
     await page.goto(new URL("customer-account", address).href);
@@ -62,7 +62,7 @@ try {
     await connect.click();
     await page.getByRole("heading", { name: "SDK authorization fixture", exact: true }).waitFor({ timeout: 10000 });
     assert.equal(discoveryRequests, 1);
-    assert.equal(authorization.searchParams.get("client_id"), configuration.CustomerAuthentication.ClientId);
+    assert.equal(authorization.searchParams.get("client_id"), configuration.XtrIdentity.ClientId);
     assert.equal(authorization.searchParams.get("redirect_uri"), new URL("authentication/login-callback", address).href);
     assert.equal(authorization.searchParams.get("response_type"), "code");
     assert.equal(authorization.searchParams.get("code_challenge_method"), "S256");
