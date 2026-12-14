@@ -54,9 +54,13 @@ To exercise the samples and protocol checks against locally installed NuGet pack
 
 ```powershell
 python scripts/check-clean-consumers.py
-./scripts/check-sample-errors.ps1 -PackageDirectory ./artifacts/packages -Version 0.1.0-rc.7
+./scripts/check-sample-errors.ps1 -PackageDirectory ./artifacts/packages -Version 0.1.0-rc.8
 ```
 
 `check-clean-consumers.py` creates isolated consumers and a new NuGet cache under `artifacts/clean-consumers`. For a different source version, use the version declared in `Directory.Build.props` in the sample-error command.
 
-For end-to-end testing of your own application, obtain a client registration and test account from your provider administrator and follow [application registration](application-registration.md). Keep real credentials out of the synthetic test fixtures.
+## Validate a release candidate
+
+From a clean checkout on Windows, activate a dedicated Python virtual environment and run `./scripts/validate-release.ps1`. It installs build tools, builds browser assets, runs protocol and browser tests, packs all four NuGet packages and both Python distributions, and tests isolated package installations. Review `artifacts/package-inspection.json` and the six files in `artifacts/packages`. The script does not publish packages.
+
+For interactive testing, obtain a client registration and test account from your provider administrator. For a trusted service, follow [workload API keys](workload-api-keys.md) and verify the workload and target organization returned by `RequestContext`. Live checks are separate from the automated suite. Never put real credentials in test fixtures.

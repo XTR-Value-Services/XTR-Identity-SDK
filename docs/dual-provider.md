@@ -1,6 +1,6 @@
 # Using either MCS or XTR
 
-Prerelease versions: NuGet `0.1.0-rc.7`, Python `0.1.0rc7`. The same four SDKs serve either provider, selected once at application startup.
+Select a provider at startup with RC8 (NuGet `0.1.0-rc.8` or Python `0.1.0rc8`). Use credentials issued by that provider and confirm the target organization in the same environment.
 
 | Setting | MCS | XTR |
 | --- | --- | --- |
@@ -8,6 +8,12 @@ Prerelease versions: NuGet `0.1.0-rc.7`, Python `0.1.0rc7`. The same four SDKs s
 | Python provider | `Provider.MCS` | `Provider.XTR` |
 | Authority | `https://mcsaccount.azurewebsites.net/` | `https://xtraccountserver-bah0h5bqfbb5cje8.centralus-01.azurewebsites.net/` |
 | API base | `https://mooreauthenticationapi.azurewebsites.net/` | `https://authenticationapi20260323130653-cvdjgqh9ffdqcpaz.centralus-01.azurewebsites.net/` |
+
+## Managed workloads
+
+For [workload API keys](workload-api-keys.md), use the provider's API base and supply the target organization ID with each request. Both providers use `MCS-Organization-Id`. No authority, client ID or scopes are needed. An active grant requires an eligible application permission. XTR had no eligible application during RC8 testing.
+
+## Interactive applications
 
 Both brands use resource `urn:xtr:authentication-api`, header `MCS-Organization-Id`, and default scopes `openid profile offline_access auth.profile.read auth.organizations.read`. These protocol identifiers are intentional; do not rename them for MCS. Use the selected provider's own assigned public client ID and approved organization grants. Do not assume identity, organization, grant, or connection IDs carry across providers.
 

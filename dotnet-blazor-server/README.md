@@ -1,13 +1,15 @@
 # Blazor Server
 
-**Prerelease:** [XTR.Identity.BlazorServer 0.1.0-rc.7](https://www.nuget.org/packages/XTR.Identity.BlazorServer/0.1.0-rc.7). Select MCS or XTR at startup. MCS supports combined Authentication/Valuation connections; XTR supports Authentication only. See [combined connection setup](https://github.com/XTR-Value-Services/XTR-Identity-SDK/blob/main/docs/combined-consent-dotnet.md) and [provider selection](https://github.com/XTR-Value-Services/XTR-Identity-SDK/blob/main/docs/dual-provider.md).
+[XTR.Identity.BlazorServer 0.1.0-rc.8](https://www.nuget.org/packages/XTR.Identity.BlazorServer). Select MCS or XTR at startup. MCS supports combined Authentication and Valuation connections. XTR supports Authentication only. See [combined connection setup](https://github.com/XTR-Value-Services/XTR-Identity-SDK/blob/main/docs/combined-consent-dotnet.md) and [provider selection](https://github.com/XTR-Value-Services/XTR-Identity-SDK/blob/main/docs/dual-provider.md).
+
+For unattended work, use `WorkloadApiClient` from the included Core package in server-side code. Keep the key separate from user sessions and browser configuration. See [workload API keys](https://github.com/XTR-Value-Services/XTR-Identity-SDK/blob/main/docs/workload-api-keys.md).
 
 Install `XTR.Identity.BlazorServer` from your package feed (or use a project reference to `src/XTR.Identity.BlazorServer`). Target .NET 10.
 
 Install from NuGet.org in your application project:
 
 ```powershell
-dotnet add package XTR.Identity.BlazorServer --version 0.1.0-rc.7
+dotnet add package XTR.Identity.BlazorServer --version 0.1.0-rc.8
 ```
 
 ```csharp

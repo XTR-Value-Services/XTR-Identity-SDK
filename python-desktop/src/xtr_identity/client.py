@@ -62,7 +62,7 @@ def _https_address(value: str) -> None:
     if (
         parsed.scheme != "https"
         or not parsed.hostname
-        or parsed.username
+        or parsed.username is not None
         or parsed.password
         or parsed.query
         or parsed.fragment
@@ -73,6 +73,24 @@ def _https_address(value: str) -> None:
 def _origin(value: str) -> tuple[str, str | None, int]:
     parsed = urlsplit(value)
     return parsed.scheme, parsed.hostname, parsed.port or (443 if parsed.scheme == "https" else 80)
+
+
+def _api_request(api_address: str, path: str, kwargs: dict[str, Any]) -> tuple[str, dict[str, str]]:
+    parsed = urlsplit(path)
+    decoded_path = unquote(parsed.path)
+    if (parsed.scheme or parsed.netloc or parsed.fragment or path.startswith(("/", "\\"))
+            or "\\" in decoded_path or any(part in (".", "..") for part in decoded_path.split("/"))):
+        raise ValueError("Supply a relative API path.")
+    address = urljoin(api_address, path)
+    if _origin(address) != _origin(api_address) or not address.startswith(api_address):
+        raise ValueError("The request must remain within the configured API base address.")
+    forbidden = {"allow_redirects", "verify", "auth", "cookies", "proxies", "cert"}
+    if forbidden.intersection(kwargs):
+        raise ValueError("Per-request security overrides are not supported.")
+    headers = dict(kwargs.pop("headers", {}))
+    if any(not isinstance(name, str) or name.lower() in ("authorization", "mcs-organization-id", "host") for name in headers):
+        raise ValueError("Authentication and organization headers are managed by the SDK.")
+    return address, headers
 
 
 @dataclass(frozen=True)
@@ -582,20 +600,7 @@ class IdentityClient:
         """Send an authenticated API request only within the configured API origin/base path."""
         resource = self.options.resource if resource is None else resource
         api_address = self.options.api_address_for(resource)
-        parsed = urlsplit(path)
-        decoded_path = unquote(parsed.path)
-        if (parsed.scheme or parsed.netloc or parsed.fragment or path.startswith(("/", "\\"))
-                or "\\" in decoded_path or any(part in (".", "..") for part in decoded_path.split("/"))):
-            raise ValueError("Supply a relative API path.")
-        address = urljoin(api_address, path)
-        if _origin(address) != _origin(api_address) or not address.startswith(api_address):
-            raise ValueError("The request must remain within the configured API base address.")
-        forbidden = {"allow_redirects", "verify", "auth", "cookies", "proxies", "cert"}
-        if forbidden.intersection(kwargs):
-            raise ValueError("Per-request security overrides are not supported.")
-        headers = dict(kwargs.pop("headers", {}))
-        if any(name.lower() in ("authorization", "mcs-organization-id", "host") for name in headers):
-            raise ValueError("Authentication and organization headers are managed by the SDK.")
+        address, headers = _api_request(api_address, path, kwargs)
         headers["Authorization"] = "Bearer " + self.get_access_token(resource)
         if organization_id is not None:
             organization = uuid.UUID(str(organization_id))

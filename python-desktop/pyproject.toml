@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "xtr-identity"
-version = "0.1.0rc7"
-description = "Windows-first public OIDC desktop SDK for MCS and XTR"
+version = "0.1.0rc8"
+description = "Interactive desktop sign-in and managed workload authentication for MCS and XTR"
 readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT"
@@ -13,6 +13,8 @@ license-files = ["LICENSE"]
 dependencies = ["Authlib>=1.9.10,<2", "requests>=2.34.2,<3", "joserfc>=1.8.0,<2"]
 
 [project.urls]
+"Release notes" = "https://github.com/XTR-Value-Services/XTR-Identity-SDK/blob/main/docs/release-notes.md"
+"Workload API keys" = "https://github.com/XTR-Value-Services/XTR-Identity-SDK/blob/main/docs/workload-api-keys.md"
 Homepage = "https://github.com/XTR-Value-Services/XTR-Identity-SDK"
 Documentation = "https://github.com/XTR-Value-Services/XTR-Identity-SDK/blob/main/python-desktop/README.md"
 Source = "https://github.com/XTR-Value-Services/XTR-Identity-SDK"

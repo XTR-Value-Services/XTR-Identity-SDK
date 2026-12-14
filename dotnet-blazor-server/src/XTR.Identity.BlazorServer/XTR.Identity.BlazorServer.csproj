@@ -5,7 +5,8 @@
   </PropertyGroup>
   <ItemGroup>
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
-    <PackageReference Include="Microsoft.AspNetCore.Authentication.OpenIdConnect" Version="10.0.12" />
+    <PackageReference Include="Microsoft.Bcl.Cryptography" Version="10.0.16" />
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.OpenIdConnect" Version="10.0.16" />
     <ProjectReference Include="../../../shared/XTR.Identity.Core/XTR.Identity.Core.csproj" />
     <None Include="../../README.md" Pack="true" PackagePath="/README.md" />
   </ItemGroup>

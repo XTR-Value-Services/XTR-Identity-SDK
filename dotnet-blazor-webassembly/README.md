@@ -1,13 +1,15 @@
 # Standalone Blazor WebAssembly
 
-**Prerelease:** [XTR.Identity.BlazorWebAssembly 0.1.0-rc.7](https://www.nuget.org/packages/XTR.Identity.BlazorWebAssembly/0.1.0-rc.7). Select MCS or XTR at startup. MCS supports combined Authentication/Valuation connections; XTR supports Authentication only. See [combined connection setup](https://github.com/XTR-Value-Services/XTR-Identity-SDK/blob/main/docs/combined-consent-dotnet.md) and [provider selection](https://github.com/XTR-Value-Services/XTR-Identity-SDK/blob/main/docs/dual-provider.md).
+[XTR.Identity.BlazorWebAssembly 0.1.0-rc.8](https://www.nuget.org/packages/XTR.Identity.BlazorWebAssembly). Select MCS or XTR at startup. MCS supports combined Authentication and Valuation connections. XTR supports Authentication only. See [combined connection setup](https://github.com/XTR-Value-Services/XTR-Identity-SDK/blob/main/docs/combined-consent-dotnet.md) and [provider selection](https://github.com/XTR-Value-Services/XTR-Identity-SDK/blob/main/docs/dual-provider.md).
+
+Workload API keys are unsupported in WebAssembly. Keep keys and `WorkloadApiClient` on a trusted server. Never include a key in `wwwroot` or browser storage. See [workload API keys](https://github.com/XTR-Value-Services/XTR-Identity-SDK/blob/main/docs/workload-api-keys.md).
 
 Install `XTR.Identity.BlazorWebAssembly` for .NET 10, or reference the source project under `src`. No backend host or client secret is required. Your static host must serve `index.html` for client-side routes, including authentication callbacks.
 
 Install from NuGet.org in your application project:
 
 ```powershell
-dotnet add package XTR.Identity.BlazorWebAssembly --version 0.1.0-rc.7
+dotnet add package XTR.Identity.BlazorWebAssembly --version 0.1.0-rc.8
 ```
 
 ```csharp

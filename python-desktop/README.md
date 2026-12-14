@@ -1,19 +1,36 @@
-# Python desktop SDK
+# XTR Identity for Python
 
-**Prerelease:** [xtr-identity 0.1.0rc7](https://pypi.org/project/xtr-identity/0.1.0rc7/). Select MCS or XTR at startup. MCS supports combined Authentication/Valuation connections; XTR supports Authentication only. See [provider selection and sample setup](https://github.com/XTR-Value-Services/XTR-Identity-SDK/blob/main/docs/dual-provider.md).
+Use `xtr-identity` with Python 3.11+ for managed workloads in trusted services or interactive sign-in in desktop applications. Select MCS or XTR at startup. See the [RC8 release notes](https://github.com/XTR-Value-Services/XTR-Identity-SDK/blob/main/docs/release-notes.md).
 
-Windows-first Python 3.11+ OIDC client for MCS and XTR. Uses the system browser,
-authorization code + S256 PKCE, and a temporary HTTP listener on `127.0.0.1`.
-Authlib and its JOSE dependency joserfc validate signed ID tokens; Requests provides HTTPS transport. The browser,
-callback listener, randomness, hashing, and threading use Python's standard library.
-No client secret is required.
+```powershell
+python -m pip install xtr-identity==0.1.0rc8
+```
 
-## Install
+For source development, run `python -m pip install -e .` from the Python project directory. See [building from source](https://github.com/XTR-Value-Services/XTR-Identity-SDK/blob/main/docs/build-and-test.md) for wheel and source distribution checks.
 
-Install from PyPI: `python -m pip install xtr-identity==0.1.0rc7`.
-From this source folder: `python -m pip install .` (or `-e .` for development).
-To build a local wheel, see [building from source](https://github.com/XTR-Value-Services/XTR-Identity-SDK/blob/main/docs/build-and-test.md).
-The explicit version selects the RC7 prerelease. PyPI provides both a wheel and a source distribution.
+## Authenticate a workload
+
+Ask your administrator for a managed key and an active grant for the target organization. Have the service host supply the full key from a secret store and the target GUID through the environment. Keep keys out of distributed desktop apps and browser code.
+
+```python
+import os
+from xtr_identity import Provider, WorkloadClient
+
+with WorkloadClient(Provider.MCS, os.environ["XTR_WORKLOAD_API_KEY"]) as client:
+    with client.request(
+        "GET",
+        "api/Authentication/RequestContext",
+        organization_id=os.environ["XTR_ORGANIZATION_ID"],
+    ) as response:
+        response.raise_for_status()
+        context = response.json()
+```
+
+This reads the MCS workload context without a browser. For XTR, use `Provider.XTR` with an XTR key and target. A grant requires an eligible application permission. User profile and organization listing require interactive sign-in. See [workload setup and troubleshooting](https://github.com/XTR-Value-Services/XTR-Identity-SDK/blob/main/docs/workload-api-keys.md).
+
+## Sign in a desktop user
+
+`IdentityClient` uses the system browser, authorization code flow with S256 PKCE and a temporary listener on `127.0.0.1`. Authlib and joserfc validate signed ID tokens. Requests provides HTTPS transport. See [provider selection and sample setup](https://github.com/XTR-Value-Services/XTR-Identity-SDK/blob/main/docs/dual-provider.md).
 
 ```python
 from xtr_identity import IdentityClient, Options, Provider
@@ -75,7 +92,7 @@ are administered by the provider; installing a package cannot create them.
 Request native-loopback and refresh approval, including `offline_access`, for the
 default renewable session. See [application registration](https://github.com/XTR-Value-Services/XTR-Identity-SDK/blob/main/docs/application-registration.md).
 
-## Sessions and API methods
+## Interactive sessions and API methods
 
 `login(timeout=300, cancel=threading.Event(), force_consent=False)` is blocking: call it on a worker
 thread in desktop apps. `get_access_token()` refreshes when the token has less than

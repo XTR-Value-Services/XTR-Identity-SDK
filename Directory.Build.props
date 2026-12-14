@@ -3,7 +3,8 @@
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
-    <Version>0.1.0-rc.7</Version>
+    <Version>0.1.0-rc.8</Version>
+    <PackageReleaseNotes>RC8 adds managed workload API keys for trusted services through XTR.Identity.Core. Interactive sign-in remains available on all platforms. Keep workload keys out of browsers and distributed desktop apps. https://github.com/XTR-Value-Services/XTR-Identity-SDK/blob/main/docs/release-notes.md</PackageReleaseNotes>
     <Authors>XTR Identity SDK contributors</Authors>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <RepositoryUrl>https://github.com/XTR-Value-Services/XTR-Identity-SDK</RepositoryUrl>

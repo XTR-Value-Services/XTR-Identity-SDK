@@ -1,6 +1,8 @@
 # .NET 10 desktop SDK
 
-**Prerelease:** [XTR.Identity.Desktop 0.1.0-rc.7](https://www.nuget.org/packages/XTR.Identity.Desktop/0.1.0-rc.7). Select MCS or XTR at startup. MCS supports combined Authentication/Valuation connections; XTR supports Authentication only. See [combined connection setup](https://github.com/XTR-Value-Services/XTR-Identity-SDK/blob/main/docs/combined-consent-dotnet.md) and [provider selection](https://github.com/XTR-Value-Services/XTR-Identity-SDK/blob/main/docs/dual-provider.md).
+[XTR.Identity.Desktop 0.1.0-rc.8](https://www.nuget.org/packages/XTR.Identity.Desktop). Select MCS or XTR at startup. MCS supports combined Authentication and Valuation connections. XTR supports Authentication only. See [combined connection setup](https://github.com/XTR-Value-Services/XTR-Identity-SDK/blob/main/docs/combined-consent-dotnet.md) and [provider selection](https://github.com/XTR-Value-Services/XTR-Identity-SDK/blob/main/docs/dual-provider.md).
+
+Keep managed workload keys out of distributed desktop applications. For unattended jobs, run `WorkloadApiClient` in a trusted service. See [workload API keys](https://github.com/XTR-Value-Services/XTR-Identity-SDK/blob/main/docs/workload-api-keys.md).
 
 Windows-first OIDC client for public MCS or XTR desktop integrations. Uses native
 .NET networking, the system browser, S256 PKCE, and Microsoft IdentityModel for
@@ -8,7 +10,7 @@ discovery and signed ID-token validation.
 
 ## Install and configure
 
-Install from NuGet.org: `dotnet add package XTR.Identity.Desktop --version 0.1.0-rc.7`.
+Install from NuGet.org: `dotnet add package XTR.Identity.Desktop --version 0.1.0-rc.8`.
 For source consumption, reference `XTR.Identity.Desktop/XTR.Identity.Desktop.csproj`.
 The SDK depends on the independently packaged `XTR.Identity.Core` project
 in this repository. Nothing is published by the local build commands below.

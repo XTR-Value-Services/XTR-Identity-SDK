@@ -41,6 +41,7 @@ internal static class Program
         {
             CheckProviderPresets(Provider);
             await CheckApiAsync(Provider);
+            await CheckWorkloadAsync(Provider);
             await CheckRefreshAsync(Provider);
             await CheckRefreshIdentityAsync(Provider);
             await CheckWebHostAsync(Provider);
@@ -163,6 +164,103 @@ internal static class Program
             LastHost = request.RequestUri!.Host;
             LastToken = request.Headers.Authorization?.Parameter;
             return Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK));
+        }
+    }
+
+    private static async Task CheckWorkloadAsync(IdentityProvider provider)
+    {
+        string Key = "xtr_wk_" + new string('A', 20) + "-_." + new string('b', 43);
+        Guid Organization = Guid.NewGuid();
+        using WorkloadTransport Handler = new WorkloadTransport();
+        using HttpClient Http = new HttpClient(Handler);
+        WorkloadApiClient Client = new WorkloadApiClient(provider, Key, null, Http);
+        using HttpRequestMessage Request = new HttpRequestMessage(HttpMethod.Get, "api/Authentication/RequestContext");
+        using HttpResponseMessage Response = await Client.SendAsync(Request, Organization);
+        Uri ProviderBase = new XtrIdentityOptions { Provider = provider }.GetApiBaseAddress();
+        Check(Handler.Destination == new Uri(ProviderBase, "api/Authentication/RequestContext"),
+            "workload provider destination");
+        Check(Handler.Authorization == "XTR-Workload " + Key && Handler.Organization == Organization.ToString("D"),
+            "workload key and target organization");
+        Check(Request.Headers.Authorization is null && !Client.ToString()!.Contains(Key), "workload key removed after send");
+
+        Uri BaseAddress = new Uri("https://workload.example/api/");
+        Client = new WorkloadApiClient(provider, Key, BaseAddress, Http);
+        foreach (string Invalid in new[] { "", Key + "\n", Key[..^1], Key + "x", Key[..^1] + "+", "Bearer " + Key })
+        {
+            CheckInvalidWorkload(provider, Invalid, null);
+        }
+
+        string[] InvalidAddresses = { "http://api.example/", "https://user@api.example/", "https://api.example/base", "https://api.example/?q=/" };
+        foreach (string Invalid in InvalidAddresses)
+        {
+            CheckInvalidWorkload(provider, Key, new Uri(Invalid));
+        }
+        CheckInvalidWorkload(IdentityProvider.Unspecified, Key, BaseAddress);
+
+        foreach (string Path in new[] { "https://other.example/", "//other.example", "/root", "../escape", "%2e%2e/escape", "a%5cb", "a#fragment" })
+        {
+            using HttpRequestMessage UnsafeRequest = new HttpRequestMessage(HttpMethod.Get, Path);
+            await ThrowsAsync<ArgumentException>(() => Client.SendAsync(UnsafeRequest, Organization));
+            Check(UnsafeRequest.Headers.Authorization is null, "unsafe request never receives workload key");
+        }
+        foreach (string Header in new[] { "Authorization", "Mcs-Organization-ID", "Host" })
+        {
+            using HttpRequestMessage Override = new HttpRequestMessage(HttpMethod.Get, "test");
+            Override.Headers.TryAddWithoutValidation(Header, "override");
+            await ThrowsAsync<ArgumentException>(() => Client.SendAsync(Override, Organization));
+        }
+        using HttpRequestMessage MissingOrganization = new HttpRequestMessage(HttpMethod.Get, "test");
+        await ThrowsAsync<ArgumentException>(() => Client.SendAsync(MissingOrganization, Guid.Empty));
+        Check(Handler.Count == 1, "invalid workload requests rejected before transport");
+
+        Handler.Status = HttpStatusCode.TemporaryRedirect;
+        using HttpRequestMessage Redirect = new HttpRequestMessage(HttpMethod.Post, "test");
+        await ThrowsAsync<XtrIdentityException>(() => Client.SendAsync(Redirect, Organization));
+        Check(Redirect.Headers.Authorization is null && Handler.Count == 2, "workload redirect rejected and key removed");
+
+        Guid OtherOrganization = Guid.NewGuid();
+        Handler.Status = HttpStatusCode.Unauthorized;
+        using HttpRequestMessage Write = new HttpRequestMessage(HttpMethod.Post, "jobs?limit=5");
+        using HttpResponseMessage Denied = await Client.SendAsync(Write, OtherOrganization);
+        Check(Handler.Destination == new Uri(BaseAddress, "jobs?limit=5") && Handler.Organization == OtherOrganization.ToString("D"),
+            "explicit workload API base and per-request organization");
+        Check(Denied.StatusCode == HttpStatusCode.Unauthorized && Handler.Count == 3, "no workload refresh or write replay");
+
+        using HttpRequestMessage Cancelled = new HttpRequestMessage(HttpMethod.Get, "jobs");
+        CancellationToken Cancellation = new CancellationToken(true);
+        await ThrowsAsync<OperationCanceledException>(() => Client.SendAsync(Cancelled, Organization, Cancellation));
+        Check(Cancelled.Headers.Authorization is null, "removed workload key on cancellation");
+    }
+
+    private static void CheckInvalidWorkload(IdentityProvider provider, string apiKey, Uri? address)
+    {
+        try
+        {
+            _ = new WorkloadApiClient(provider, apiKey, address);
+            throw new Exception("Accepted invalid workload configuration.");
+        }
+        catch (ArgumentException Error)
+        {
+            Check(!Error.Message.Contains("xtr_wk_"), "invalid workload configuration redacted");
+        }
+    }
+
+    private sealed class WorkloadTransport : HttpMessageHandler
+    {
+        internal int Count;
+        internal Uri? Destination;
+        internal string? Authorization;
+        internal string? Organization;
+        internal HttpStatusCode Status = HttpStatusCode.OK;
+
+        protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            Count++;
+            Destination = request.RequestUri;
+            Authorization = request.Headers.Authorization?.ToString();
+            Organization = request.Headers.GetValues("MCS-Organization-Id").Single();
+            return Task.FromResult(new HttpResponseMessage(Status));
         }
     }
 

@@ -144,7 +144,7 @@ namespace XTR.Identity
             }
         }
 
-        private static void ValidateAddress(Uri address, string name)
+        internal static void ValidateAddress(Uri address, string name)
         {
             if (!address.IsAbsoluteUri || address.Scheme != Uri.UriSchemeHttps
                 || !string.IsNullOrEmpty(address.UserInfo) || !string.IsNullOrEmpty(address.Fragment)

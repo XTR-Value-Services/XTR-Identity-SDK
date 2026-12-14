@@ -1,6 +1,8 @@
-# Register your application
+# Register an interactive application
 
-Before connecting, ask your MCS or XTR provider administrator to register your application and approve access for the organizations it will use. The SDK needs a public client ID and approved settings; it does not create registrations or organization grants.
+For a service or scheduled job, follow [workload API key setup](workload-api-keys.md). The registration steps below apply to applications that sign in users.
+
+Ask your MCS or XTR administrator to register your application and approve access for the organizations it will use. The SDK requires a public client ID and approved settings. Administrators manage registrations and grants separately.
 
 ## Information to provide
 

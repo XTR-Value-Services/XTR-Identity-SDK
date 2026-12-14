@@ -63,7 +63,15 @@ namespace XTR.Identity
             {
                 request.Headers.Add("MCS-Organization-Id", organizationId.Value.ToString("D"));
             }
-            HttpResponseMessage Response = await Http.SendAsync(request, HttpCompletionOption.ResponseHeadersRead, cancellationToken);
+            return await SendWithoutRedirectsAsync(Http, request, cancellationToken);
+        }
+
+        internal static async Task<HttpResponseMessage> SendWithoutRedirectsAsync(
+            HttpClient http,
+            HttpRequestMessage request,
+            CancellationToken cancellationToken)
+        {
+            HttpResponseMessage Response = await http.SendAsync(request, HttpCompletionOption.ResponseHeadersRead, cancellationToken);
             if ((int)Response.StatusCode is >= 300 and < 400)
             {
                 Response.Dispose();

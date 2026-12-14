@@ -6,6 +6,7 @@
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="../../shared/XTR.Identity.Core/XTR.Identity.Core.csproj" />
+    <PackageReference Include="Microsoft.Bcl.Cryptography" Version="10.0.16" />
     <PackageReference Include="Microsoft.IdentityModel.Protocols.OpenIdConnect" Version="8.19.2" />
     <None Include="../README.md" Pack="true" PackagePath="/" />
     <InternalsVisibleTo Include="XTR.Identity.Desktop.Checks" />
